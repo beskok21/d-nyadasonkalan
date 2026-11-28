@@ -1,0 +1,10 @@
+build/prev/
+build/qc/
+build/seg/
+build/part*.mp4
+build/video.mp4
+build/*.wav
+build/__pycache__/
+build/*.png
+build/list.txt
+build/log*.txt
