@@ -5,6 +5,7 @@ import numpy as np
 W, H, FPS, DUR = 1080, 1920, 30, 60.0
 FONT = '/tmp/claude-0/-home-user-d-nyadasonkalan/e65af274-ccc1-5f4f-8d3f-38dc9ef5398e/scratchpad/fonts/Anton-Regular.ttf'
 TF = skia.Typeface.MakeFromFile(FONT)
+TFS = skia.Typeface.MakeFromFile(FONT.replace('Anton-Regular','Poppins-Bold'))
 
 def hx(h, a=1.0):
     h = h.lstrip('#'); return (int(h[0:2],16), int(h[2:4],16), int(h[4:6],16), a)
@@ -127,7 +128,7 @@ def fly(cv, x, y, ph):
 # ---------------------------------------------------------------- scenes  (each: cv, t local seconds, d duration)
 GROUND = 760
 def ground_section(cv, col):
-    rr(cv, -200, GROUND, W+400, H, 0, P(col))
+    rr(cv, -200, GROUND, W+400, 3000, 0, P(col))
     cv.drawLine(-200, GROUND, W+200, GROUND, P(lerpc(col, WHT, 0.25), 1, 10))
 
 def s0(cv, t, d):  # hook: food rotting on table
@@ -190,7 +191,7 @@ def s3(cv, t, d):  # cave far away
     cv.drawOval(skia.Rect.MakeXYWH(700, 470, 260, 300), P(DEEP)); rr(cv, 700, 620, 260, 150, 0, P(DEEP))
     cv.drawCircle(830, 680, 70, P(ICE, 0.18 + 0.06*math.sin(t*3)))
     snowflake(cv, 830, 680, 26, ICE, 0.8)
-    rr(cv, -200, 760, W+400, H, 0, P(BG2))
+    rr(cv, -200, 760, W+400, 3000, 0, P(BG2))
     road = skia.Path(); road.moveTo(80, 1420); road.cubicTo(700, 1350, -50, 1000, 520, 930); road.cubicTo(760, 880, 700, 800, 830, 770)
     cv.drawPath(road, P(BG3, 1, 70))
     dash = P(YEL, 0.8, 10); dash.setPathEffect(skia.DashPathEffect.Make([30, 34], -t*80)); cv.drawPath(road, dash)
@@ -204,7 +205,7 @@ def s4(cv, t, d):  # winter lake
     cv.drawCircle(220, 330, 80, P(ICE, 0.25)); cv.drawCircle(220, 330, 60, P(WHT, 0.9))
     for (x, s) in [(110, 1.0), (240, 0.8), (880, 1.1), (980, 0.75)]:
         poly(cv, [(x-80*s, 820), (x+80*s, 820), (x, 820-260*s)], P(BG3)); poly(cv, [(x-50*s, 700-60*(1-s)), (x+50*s, 700-60*(1-s)), (x, 600-120*(1-s)-60*s)], P(WHT, 0.9))
-    rr(cv, -200, 800, W+400, H, 0, P(hx('#DCE6F5')))
+    rr(cv, -200, 800, W+400, 3000, 0, P(hx('#DCE6F5')))
     cv.drawOval(skia.Rect.MakeXYWH(120, 900, 840, 380), P(ICE))
     cv.drawOval(skia.Rect.MakeXYWH(180, 940, 720, 300), P(lerpc(ICE, WHT, 0.25 + 0.1*math.sin(t*2))))
     for (a, b) in [((300, 1000), (420, 1080)), ((420, 1080), (380, 1170)), ((640, 980), (720, 1090)), ((720, 1090), (820, 1110))]:
@@ -215,7 +216,7 @@ def s4(cv, t, d):  # winter lake
         cv.drawCircle(x, y, random.choice([5, 7, 9]), P(WHT, 0.85))
 
 def s5(cv, t, d):  # cut blocks + sled
-    rr(cv, -200, -200, W+400, H+400, 0, P(hx('#DCE6F5')))
+    rr(cv, -200, -200, W+400, 3200, 0, P(hx('#DCE6F5')))
     rr(cv, 140, 380, 800, 640, 40, P(ICE))
     cut = seg(t, 0, d*0.6)
     lines = [((140+800*k/4, 380), (140+800*k/4, 1020)) for k in (1, 2, 3)] + [((140, 380+640*k/5), (940, 380+640*k/5)) for k in (1, 2, 3, 4)]
@@ -242,7 +243,7 @@ def s5(cv, t, d):  # cut blocks + sled
 
 def s6(cv, t, d):  # melting + dig pit
     sun(cv, 820, 300, 95, t)
-    rr(cv, -200, 900, W+400, H, 0, P(BG2))
+    rr(cv, -200, 900, W+400, 3000, 0, P(BG2))
     melt = ease(seg(t, 0, d*0.6))
     cv.drawOval(skia.Rect.MakeXYWH(300-160*melt, 1090-20*melt, 360+320*melt, 60+50*melt), P(ICE2, 0.8))
     s = 120*(1-0.35*melt)
@@ -261,7 +262,7 @@ def s6(cv, t, d):  # melting + dig pit
     return int(round(20 - 6*melt))
 
 def pit_cross(cv):
-    rr(cv, -200, 700, W+400, H, 0, P(BG2)); cv.drawLine(-200, 700, W+200, 700, P(BG3, 1, 10))
+    rr(cv, -200, 700, W+400, 3000, 0, P(BG2)); cv.drawLine(-200, 700, W+200, 700, P(BG3, 1, 10))
     rr(cv, 230, 700, 620, 640, 30, P(DEEP))
 
 def s7(cv, t, d):  # sawdust insulation
@@ -285,11 +286,11 @@ def s7(cv, t, d):  # sawdust insulation
     for k in range(3): cv.drawLine(260-700*(1-lid)+k*190, 690, 400-700*(1-lid)+k*190, 690, P(WOOD, 1, 6))
     mo = int(1 + 5*seg(t, d*0.7, d))
     rr(cv, 790, 230, 200, 200, 30, P(WHT)); rr(cv, 790, 230, 200, 60, 30, P(RED)); rr(cv, 790, 260, 200, 30, 0, P(RED))
-    text(cv, f'{mo}. AY', 890, 395, 80, BG)
+    for k in range(mo): rr(cv, 812 + (k % 3)*58, 312 + (k//3)*56, 40, 40, 10, P(BG if k < mo-1 else RED))
     return mo
 
 def s8(cv, t, d):  # pit far from house
-    rr(cv, -200, 700, W+400, H, 0, P(BG2))
+    rr(cv, -200, 700, W+400, 3000, 0, P(BG2))
     poly(cv, [(90, 560), (310, 560), (200, 440)], P(RED)); rr(cv, 110, 560, 180, 150, 10, P(BG3)); rr(cv, 175, 610, 50, 50, 8, P(YEL))
     dot = P(WHT, 0.5, 10); dot.setPathEffect(skia.DashPathEffect.Make([1, 30], -t*60))
     pth = skia.Path(); pth.moveTo(250, 720); pth.cubicTo(500, 780, 500, 760, 640, 760); cv.drawPath(pth, dot)
@@ -375,7 +376,7 @@ def s13(cv, t, d):  # ice runs out, ice seller costly
     tg = eob(seg(t, d*0.5, d*0.65))
     if tg > 0:
         cv.save(); cv.translate(bx-40, 600); cv.scale(tg, tg); cv.rotate(-8)
-        rr(cv, -110, -60, 220, 120, 24, P(RED)); text(cv, '₺₺₺', 0, 32, 88, WHT); cv.restore()
+        rr(cv, -110, -60, 220, 120, 24, P(RED)); [coin(cv, -60+k*60, 0, 24) for k in range(3)]; cv.restore()
     # coins leaving
     n = 6 - int(6*seg(t, d*0.55, d))
     for i in range(n): coin(cv, 820 - 130, 1340 - i*22, 40)
@@ -448,6 +449,8 @@ def s15(cv, t, d):  # loop pipes, fridge done
     if dw > 4:
         door = lerpc(WOOD, hx('#E9EEF6'), white)
         rr(cv, x, y, max(dw, 40), h, 34, P(door)); rr(cv, x+max(dw, 40)-90, y+h*0.4-90, 30, 180, 15, P(YEL if white < 0.5 else ICE2))
+    if dw > 200 and white > 0.5:
+        rr(cv, x+40, y+h-110, 250, 56, 18, P(ICE2, white)); text(cv, '@kodlumasal1', x+165, y+h-70, 34, WHT, alpha=white)
     if open_ > 0.5:
         sp = seg(open_, 0.5, 1)
         for i, (sx, sy) in enumerate([(x+120, y+700), (x+w-110, y+620), (x+w/2, y+520), (x+200, y+880)]):
@@ -458,7 +461,7 @@ SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15]
 
 # ---------------------------------------------------------------- timing
 segs = json.load(open('segs.json')); words = json.load(open('words.json'))
-END_CUT = 54.45; CARD = 58.15
+_m = json.load(open('meta.json')); END_CUT = _m['END']; CARD = _m['CARD']
 starts = [0.0] + [segs[i]['start'] - 0.07 for i in range(1, 16)]
 ends = starts[1:] + [END_CUT]
 
@@ -471,14 +474,14 @@ def hud_vals(i, t, d, r):
     if i == 4: return [('MEVSİM', 'KIŞ', ICE)]
     if i == 5: return [('BUZ', f'{r} BLOK', ICE)]
     if i == 6: return [('BUZ', f'{r} BLOK', RED)]
-    if i == 7: return [('BUZ', '14 BLOK', ICE), ('DAYANIM', f'{r} AY', ICE)]
+    if i == 7: return [('YALITIM', 'TALAŞ', ICE)]
     if i == 8: return [('YORGUNLUK', 'ÇOK', RED)]
-    if i == 9: return [('DOLAP', '1', ICE)]
+    if i == 9: return [('DOLAP', 'TAHTA', YEL)]
     if i == 10: return [('SU', 'DAMLIYOR', RED)]
     if i == 11: return [('SIZINTI', f'{r}', RED if r > 0 else ICE)]
     if i == 12: return [('SICAKLIK', f'{int(round(r))}°', ICE)]
-    if i == 13: return [('BUZ', '0', RED), ('MASRAF', 'HER HAFTA', RED)]
-    if i == 14: return [('SICAKLIK', f'{int(round(r))}°', ICE), ('BUZ', 'GEREKMEZ' if p > 0.7 else '0', ICE if p > 0.7 else RED)]
+    if i == 13: return [('BUZ', '0', RED)]
+    if i == 14: return [('SICAKLIK', f'{int(round(r))}°', ICE)]
     if i == 15: return [('ÇÜRÜME', '0', ICE)]
     return []
 
@@ -486,7 +489,7 @@ def draw_hud(cv, T, vals):
     on = (T*1.6) % 1 < 0.6
     rr(cv, 40, 30, 1000, 115 + 70*len(vals), 30, P(DEEP, 0.55))
     cv.drawCircle(76, 112, 16, P(RED, 1 if on else 0.35))
-    text(cv, 'NASIL İCAT EDİLDİ  ·  B1', 108, 130, 46, WHT, 'l', 0.92)
+    text(cv, '@kodlumasal1  ·  NASIL İCAT EDİLDİ 1', 108, 130, 40, WHT, 'l', 0.92)
     y = 205
     for (lab, val, col) in vals:
         w = text(cv, lab + ': ', 64, y, 54, WHT, 'l', 0.85)
@@ -499,8 +502,8 @@ def draw_hud(cv, T, vals):
 
 # subtitles
 def up(s): return s.replace('i', 'İ').replace('ı', 'I').upper()
-DANGER = {'bozuluyor', 'ısınıyor', 'uzak', 'erir', 'zor', 'akıyor', 'çürüyor', 'bitiyor', 'pahalı', 'hangisi'}
-KEY = {'toprağa', 'mağaraya', 'soğuğu', 'gölü', 'buzu', 'bloklar', 'kızakla', 'çukur', 'talaşla', 'aylarca', 'dolabın', 'metalle', 'tepsi', 'kapıyı', 'sıkı', 'gazı', 'sıkıştırıp', 'soğur', 'borularla', 'döngüye', 'buzdolabını', 'tebrikler', 'serin', 'buz', 'saat', 'telefon'}
+DANGER = {'bozulur', 'ısınır', 'akar', 'çürür', 'bozuluyor', 'ısınıyor', 'uzak', 'erir', 'zor', 'akıyor', 'çürüyor', 'bitiyor', 'pahalı', 'hangisi'}
+KEY = {'kapalı', 'damlama', 'kaçmaz', 'toprağa', 'mağaraya', 'soğuğu', 'gölü', 'buzu', 'bloklar', 'kızakla', 'çukur', 'talaşla', 'aylarca', 'dolabın', 'metalle', 'tepsi', 'kapıyı', 'sıkı', 'gazı', 'sıkıştırıp', 'soğur', 'borularla', 'döngüye', 'buzdolabını', 'tebrikler', 'serin', 'buz', 'saat', 'telefon'}
 def norm(w): return ''.join(ch for ch in w.lower() if ch.isalpha())
 chunks = []
 cur = []
@@ -524,14 +527,14 @@ def draw_subs(cv, T):
             cols = []
             for x in c:
                 n = norm(x['w']); cols.append(RED if n in DANGER else YEL if n in KEY else WHT)
-            sz = 128; f = font(sz); sp = 34
+            sz = 96; f = skia.Font(TFS, sz); sp = 26
             widths = [f.measureText(w) for w in ws]; tw = sum(widths) + sp*(len(ws)-1)
-            while tw > 960: sz -= 6; f = font(sz); widths = [f.measureText(w) for w in ws]; tw = sum(widths) + sp*(len(ws)-1)
-            pop = eob(seg(T, a, a+0.16)); cv.save(); cv.translate(540, 1610); cv.scale(0.8+0.2*pop, 0.8+0.2*pop)
+            while tw > 800: sz -= 4; f = skia.Font(TFS, sz); widths = [f.measureText(w) for w in ws]; tw = sum(widths) + sp*(len(ws)-1)
+            pop = eob(seg(T, a, a+0.16)); cv.save(); cv.translate(486, 1345); cv.scale(0.8+0.2*pop, 0.8+0.2*pop)
             x = -tw/2
             for w, wd, col, xw in zip(ws, widths, cols, c):
                 act = xw['s'] <= T
-                cv.drawString(w, x, sz*0.36, f, P(DEEP, 1, 22))
+                cv.drawString(w, x, sz*0.36, f, P(DEEP, 1, 20))
                 cv.drawString(w, x, sz*0.36, f, P(col if act else lerpc(col, BG3, 0.45)))
                 x += wd + sp
             cv.restore(); return
@@ -544,13 +547,13 @@ def end_screen(cv, T):
         random.seed(i); x = random.uniform(0, W); y = (random.uniform(0, H) + t*40*(1+i % 3)) % H
         snowflake(cv, x, y, 14 + i % 3*6, ICE, 0.25, 5)
     a = eob(seg(t, 0.05, 0.4))
-    cv.save(); cv.translate(540, 560); cv.scale(a, a)
+    cv.save(); cv.translate(470, 560); cv.scale(a, a)
     text(cv, 'SIRADAKİ İCAT', 0, 0, 120, WHT, stroke=0)
     text(cv, 'HANGİSİ?', 0, 175, 190, RED); cv.restore()
-    for k, (lab, col, xx) in enumerate([('SAAT', YEL, 290), ('TELEFON', ICE, 790)]):
+    for k, (lab, col, xx) in enumerate([('SAAT', YEL, 250), ('TELEFON', ICE, 670)]):
         b = eob(seg(t, 0.35 + k*0.15, 0.75 + k*0.15)); pul = 1 + 0.04*math.sin(t*6 + k*3)
         cv.save(); cv.translate(xx, 1000); cv.scale(b*pul, b*pul)
-        rr(cv, -220, -170, 440, 340, 60, P(col))
+        rr(cv, -190, -170, 380, 340, 60, P(col))
         if k == 0:
             cv.drawCircle(0, -45, 80, P(BG)); cv.drawCircle(0, -45, 64, P(WHT))
             cv.drawLine(0, -45, 0, -95, P(BG, 1, 12)); cv.drawLine(0, -45, 36 * math.cos(t*2), -45 + 36*math.sin(t*2), P(RED, 1, 10))
@@ -558,9 +561,8 @@ def end_screen(cv, T):
             rr(cv, -52, -135, 104, 175, 22, P(BG)); rr(cv, -40, -118, 80, 128, 10, P(WHT)); cv.drawCircle(0, 22, 9, P(WHT))
         text(cv, lab, 0, 128, 84, BG); cv.restore()
     c = seg(t, 1.0, 1.4)
-    text(cv, 'NASIL İCAT EDİLDİ İÇİN', 540, 1360, 70, WHT, alpha=c)
-    text(cv, 'TAKİP ET', 540, 1450, 84, YEL, alpha=c)
-    text(cv, 'YORUMA YAZ: SAAT MI, TELEFON MU?', 540, 1560, 50, ICE, alpha=seg(t, 1.6, 2.0))
+    text(cv, 'NASIL İCAT EDİLDİ İÇİN', 470, 1360, 70, WHT, alpha=c)
+    text(cv, 'TAKİP ET', 470, 1450, 84, YEL, alpha=c)
 
 def end_card(cv, T):
     t = T - CARD
@@ -584,6 +586,7 @@ def render_frame(cv, T):
         z = 1.0 + 0.07*(tl/d); dx = 14*math.sin(tl*0.5 + j)
         if alpha < 1: cv.saveLayerAlpha(None, int(255*alpha))
         else: cv.save()
+        cv.translate(540, 250); cv.scale(0.82, 0.82); cv.translate(-540, -200)
         cv.translate(540+dx, 820); cv.scale(z, z); cv.translate(-540, -820)
         r = SCENES[j](cv, tl, d)
         cv.restore(); return r, d, tl
@@ -596,9 +599,11 @@ def render_frame(cv, T):
         # next scene drawn at its t=0
         j = i+1; d2 = ends[j]-starts[j]
         cv.saveLayerAlpha(None, int(255*a)); cv.clear(skia.ColorSetARGB(255, *[int(v) for v in BG[:3]]))
-        cv.translate(540, 820); cv.scale(1.0, 1.0); cv.translate(-540, -820)
+        cv.translate(540, 250); cv.scale(0.82, 0.82); cv.translate(-540, -200)
         SCENES[j](cv, 0.0, d2); cv.restore(); cv.restore()
-    # bottom subtitle safe area gradient
+    for jb in (3, 4, 6, 9):  # place/time jump: 6-frame white flash
+        fl = 1 - abs(T - starts[jb]) / 0.1
+        if fl > 0: rr(cv, -10, -10, W+20, H+20, 0, P(WHT, fl*0.9))
     draw_hud(cv, T, vals)
     draw_subs(cv, T)
 

@@ -3,7 +3,7 @@ SR=48000; N=SR*60
 rng=np.random.default_rng(1)
 segs=json.load(open('segs.json')); words=json.load(open('words.json'))
 starts=[0.0]+[segs[i]['start']-0.07 for i in range(1,16)]
-END=54.45; CARD=58.15
+_m=json.load(open('meta.json')); END=_m['END']; CARD=_m['CARD']
 def add(buf,x,t,g=1.0):
     i=int(t*SR); x=x[:max(0,len(buf)-i)]; buf[i:i+len(x)]+=x*g
 def pluck(f,dur=0.6,damp=0.996):
@@ -42,10 +42,12 @@ for bar in range(int(END/(e*8))+1):
     for m in ch: pad[i0:i1]+=np.sin(2*np.pi*nf(m)*tt[i0:i1])*env*0.035
 music+=pad
 # end screen motif
-for j,m in enumerate([69,72,76,74, 69,72,76,79]):
+for j,m in enumerate([69,72,76,74, 69,72]):
     add(music,P(m,0.5),END+0.25+j*0.4,0.35)
 add(music,P(45,1.2),END+0.05,0.5)
 for j,m in enumerate([57,64,69,72,76]): add(music,P(m,1.2),CARD+0.05+j*0.06,0.3)
+tb0=[w for w in words if w['w'].startswith('Tebrikler')][0]['s']
+i0=int((tb0-0.15)*SR); i1=int(END*SR); music[i0-int(0.25*SR):i0]*=np.linspace(1,0,int(0.25*SR)); music[i0:i1]=0
 # fade end
 fe=int(59.3*SR); music[fe:]*=np.linspace(1,0,N-fe)
 
