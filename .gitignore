@@ -17,3 +17,9 @@ pisa/*.mp4
 models/
 node_modules/
 ov_test/*.wav
+galata/out/
+galata/stills/
+galata/audio/
+galata/*.mp4
+galata/*.log
+galata/vt_*.wav

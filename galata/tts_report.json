@@ -1,0 +1,137 @@
+[
+ {
+  "i": 0,
+  "sp": "N",
+  "text": "Galata Kulesi neden beton yığınına döndü?",
+  "heard": "Galata kulesi neden beton yığınına döndü?",
+  "score": 1.0,
+  "f0": 122,
+  "attempt": 2
+ },
+ {
+  "i": 1,
+  "sp": "N",
+  "text": "Kule ahşaptı. Ahşap yanar. Bin sekiz yüz otuz birde yangın çıktı.",
+  "heard": "Kule ahşaptı, ahşap yanar 1831'de yangın çıktı.",
+  "score": 0.78,
+  "f0": 123,
+  "attempt": 4
+ },
+ {
+  "i": 2,
+  "sp": "T",
+  "text": "Eeeee, şimdi naapıcaz?",
+  "heard": "Eee şimdi ne yapıcaz?",
+  "score": 0.9,
+  "f0": 231,
+  "attempt": 0
+ },
+ {
+  "i": 3,
+  "sp": "N",
+  "text": "Tamir ettin. Çürüyen ahşabın yerine beton döktün.",
+  "heard": "Tamir ettin, çürüyen akşamın yerini beton döktün.",
+  "score": 0.94,
+  "f0": 112,
+  "attempt": 0
+ },
+ {
+  "i": 4,
+  "sp": "T",
+  "text": "Bu sefer tutar!",
+  "heard": "Bu Sefer Tutar",
+  "score": 1.0,
+  "f0": 270,
+  "attempt": 0
+ },
+ {
+  "i": 5,
+  "sp": "N",
+  "text": "Bin sekiz yüz yetmiş beşte fırtına külahı devirdi. Yine tamir. Yine beton.",
+  "heard": "1875'te fırtına külahı devirdi. Yine tamir, yine beton.",
+  "score": 0.8,
+  "f0": 128,
+  "attempt": 2
+ },
+ {
+  "i": 6,
+  "sp": "T",
+  "text": "Yine mi?",
+  "heard": "Yine mi?",
+  "score": 1.0,
+  "f0": 249,
+  "attempt": 6
+ },
+ {
+  "i": 7,
+  "sp": "N",
+  "text": "Yıllar geçti. Kule beton yığınına döndü. İçine kafe ve ofis girdi.",
+  "heard": "Yıllar geçti, kule beton yanına döndü. İçine kafe ve ofis girdi.",
+  "score": 0.5,
+  "f0": 128,
+  "attempt": 0
+ },
+ {
+  "i": 8,
+  "sp": "T",
+  "text": "Nefes alamıyorum!",
+  "heard": "Nefes alamıyorum.",
+  "score": 1.0,
+  "f0": 267,
+  "attempt": 1
+ },
+ {
+  "i": 9,
+  "sp": "N",
+  "text": "İki bin yirmide beton söküldü. Bakana göre bin ton.",
+  "heard": "2020'de beton söküldü. Bakana göre bin ton.",
+  "score": 0.85,
+  "f0": 131,
+  "attempt": 0
+ },
+ {
+  "i": 10,
+  "sp": "T",
+  "text": "Dur dur dur!",
+  "heard": "Dur, dur, dur!",
+  "score": 1.0,
+  "f0": 394,
+  "attempt": 0
+ },
+ {
+  "i": 11,
+  "sp": "N",
+  "text": "Bakana göre asıl tehlike yangındı. Elektrik tesisatı baştan yenilendi.",
+  "heard": "Bakana göre asıl tehlike yangındı. Elektrik tesisatı baştan yenilendi.",
+  "score": 1.0,
+  "f0": 116,
+  "attempt": 1
+ },
+ {
+  "i": 12,
+  "sp": "T",
+  "text": "Tamam, mantıklı.",
+  "heard": "Tamam mantıklı.",
+  "score": 1.0,
+  "f0": 282,
+  "attempt": 0
+ },
+ {
+  "i": 13,
+  "sp": "N",
+  "text": "Sence kule eskisi gibi mi kalmalı, güvenli mi?",
+  "heard": "Sence kule eskisi gibi mi kalmalı güvenli mi?",
+  "score": 1.0,
+  "f0": 120,
+  "attempt": 0
+ },
+ {
+  "i": 14,
+  "sp": "T",
+  "text": "Ben kafede oturuyordum.",
+  "heard": "Ben kafere oturuyordum.",
+  "score": 0.95,
+  "f0": 238,
+  "attempt": 0
+ }
+]

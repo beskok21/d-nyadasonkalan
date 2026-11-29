@@ -1,0 +1,12 @@
+{
+ "motor": "OmniVoice k2-fsa/OmniVoice voice design, CPU, num_step=16",
+ "sesler": {
+  "N": {
+   "instruct": "male, middle-aged, very low pitch"
+  },
+  "T": {
+   "instruct": "male, high pitch"
+  }
+ },
+ "seed": "11+7*satir+deneme"
+}
