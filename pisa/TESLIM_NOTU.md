@@ -9,7 +9,7 @@
 - **site-check çalıştırılmadı** (WebKit yok). Yerine: kare sayfaları, `freezedetect` (3 sn'den uzun donma yok), `blackdetect` (siyah kare yok), `silencedetect` (1,5 sn üstü sessizlik yok), `ebur128`.
 - **Gerçek kule 56 m, maket 0,019 ölçekli.** Kule kesiti ayrı bir "kesit maketi" olarak sahnede duruyor; karakterler (1,23 m) maketin yanında. Aksi hâlde karakterler 56 m kulenin yanında nokta kalırdı. Kule, katman oranları (10 m silt / 40 m kil) gerçek oranda.
 - **Dikleşme açısı görsel olarak abartıldı.** Gerçek değişim yaklaşık 0,5°; maket ölçeğinde görünmez. Videoda 5,5° → 4,4° (yaklaşık 2 kat) gösterildi. Etiket "YARIM DERECE · 44 CM" gerçek değeri söylüyor.
-- **Metne 3 kısa tepki satırı eklendi** (boşlukları doldurmak için): "Bekle, bak." / "Evet, kırk bir delikten." / "Vay be!". Toplam 111 kelime (19 satır).
+- **Metne 3 kısa tepki satırı eklendi** (boşlukları doldurmak için): "Bekle, bak." / "Evet, kırk bir delikten." / "Vay be!". Toplam 105 kelime (19 satır).
 - Kil çanak çökmesi (3 m) maket için yaklaşık 2,6 birim çökme olarak gösterildi ve "ABARTILI" yazılmadı; sadece görsel.
 - Bitiş sorusunun seçenekleri KİL / SABIR; eğlence amaçlı, doğru cevap videoda verildi.
 
