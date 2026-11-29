@@ -1,0 +1,6 @@
+{
+  "motor": "piper tr_TR-dfki-medium (tek Türkçe ses modeli; ücretsiz, yerel)",
+  "TEYFİK": {"perdeyi_yükselt_yarım_ton": 1.5, "noise_scale": 0.75, "length_scale": "1.0 x 2^(st/12) (hız korunur)"},
+  "MÜHENDİS": {"perdeyi_düşür_yarım_ton": -2.5, "noise_scale": 0.5},
+  "not": "omnivoice bu ortamda çalışmıyor (yerel GPU uygulaması, model indirilemiyor). Aynı ayarlar tts.py içinde."
+}
