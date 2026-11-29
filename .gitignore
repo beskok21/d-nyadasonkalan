@@ -13,3 +13,7 @@ pisa/out/
 pisa/stills/
 pisa/audio/
 pisa/*.mp4
+.venv/
+models/
+node_modules/
+ov_test/*.wav

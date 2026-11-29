@@ -4,7 +4,7 @@ Bu not, bu repodaki iki videonun (buzdolabı bölüm 1 ve Pisa Kulesi) nasıl ü
 
 ## 1. Sistem gereksinimleri
 - Ubuntu/Debian (betik apt kullanır; macOS için Homebrew ile aynı paketler).
-- Python 3.10+ (OmniVoice için 3.12).
+- Python 3.12 (uv ile `.venv`).
 - Node.js 22 (npm, three.js için).
 - ffmpeg ve ffprobe.
 - En az 8 GB RAM. 4 çekirdek ve GPU olmadan video render'ı yavaş (Pisa videosu sanal ekranda kare başına yaklaşık 0,5 sn, 4 paralel süreçle yaklaşık 4 dakika sürdü).
@@ -18,10 +18,13 @@ Bu not, bu repodaki iki videonun (buzdolabı bölüm 1 ve Pisa Kulesi) nasıl ü
 | Piper + `tr_TR-dfki-medium` | Türkçe seslendirme (ücretsiz, yerel) | pip `piper-tts`, ses modeli Hugging Face |
 | faster-whisper | kelime zamanları (altyazı senkronu) | pip |
 | edge-tts | Microsoft sesi (denendi, bu sandbox'ta ağ engelli) | pip (isteğe bağlı) |
-| OmniVoice | Türkçe TTS, ses klonlama (kullanılamadı, aşağıya bak) | ayrı kurulum |
+| OmniVoice | Türkçe TTS (voice design/klonlama), CPU'da çalışır | pip `omnivoice` + HF modeli |
 | numpy, pillow | ses sentezi (müzik/efekt), görüntü | pip |
 | skia-python | 2D çizim (buzdolabı videosu, `build/render.py`) | pip (Linux'ta libEGL, libGL gerekir) |
-| Playwright + Chromium | 3D sahneyi tarayıcıda kare kare çekmek | pip + `playwright install chromium` |
+| Playwright + Chromium | 3D sahneyi tarayıcıda kare kare çekmek | pip + `playwright install chromium` (veya `CHROME_PATH`) |
+| torch / torchaudio | OmniVoice altyapısı (CPU / CUDA / MPS) | pytorch.org wheel |
+| scipy, soundfile, librosa | ses işleme, f0 ölçümü | pip |
+| @fontsource/poppins | altyazı fontu (npm, ttf/woff2) | npm |
 | three.js 0.169.0 | Pisa 3D sahnesi | npm |
 | Poppins Bold, Anton | altyazı, başlık fontları | Google Fonts (GitHub, ofl) |
 
@@ -69,23 +72,31 @@ Kontrol: `python tools/stills.py stills/f 0.5 4.6 13.4` ile birkaç kare alıp k
 
 Buzdolabı videosu için (`build/`): `python voice.py`, sonra `python render.py <başlangıç_kare> <bitiş_kare> part.mp4` (kareler paralel), `audio.py`, ardından aynı concat ve karıştırma adımları. Ayrıntılar `build/` içindeki betiklerde.
 
-## 6. OmniVoice (ayrı kurulum, isteğe bağlı)
-Bu video hattında kullanılmadı çünkü sandbox'ta GPU yok ve model Hugging Face'ten indirilemedi. Kendi makinende:
-```bash
-python3.12 -m venv venv && source venv/bin/activate
-# NVIDIA:
-pip install torch==2.8.0+cu128 torchaudio==2.8.0+cu128 --extra-index-url https://download.pytorch.org/whl/cu128
-# Apple Silicon:
-pip install torch==2.8.0 torchaudio==2.8.0
-pip install -r requirements.txt       # OmniVoice uygulamasının requirements.txt'si
-python omnivoice_tts_app.py           # tarayıcıda açılan adresi kullan
-```
-Gereksinimler: FFmpeg, NVIDIA CUDA veya Apple Silicon (MPS). CPU çalışır ama çok yavaş. İlk çalıştırmada model (~3,3 GB) inecek. Ses klonlamada sadece sahibi olduğun veya yazılı izni olan sesleri kullan.
+## 6. OmniVoice (kurulu ve çalışıyor)
+`kurulum.sh` OmniVoice'u kurar (pip `omnivoice`, k2-fsa) ve modeli (~3,1 GB) Hugging Face'ten indirir. Bu sandbox'ta GPU yok; CPU'da çalışır: yaklaşık 4 sn ses = 10 sn hesap (`num_step=16`). GPU için `TORCH=cu128 bash kurulum.sh` (NVIDIA) veya `TORCH=mps bash kurulum.sh` (Apple Silicon).
 
-Entegrasyon: OmniVoice'un çıktısını (24 kHz WAV) `pisa/audio/seg/NN.wav` dosyalarının yerine koyup `timing.py`'den devam et. Bu adım için `tts.py` yerine kendi çağrını yazman gerekir.
+Önemli: `export HF_HUB_DISABLE_XET=1` (xet indirmesi takılıyor). Model önbelleği `models/hf` altında (`HF_HOME`).
+
+Kullanım (referans ses gerekmez, "voice design"):
+```python
+import torch, soundfile as sf
+from omnivoice import OmniVoice
+model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)   # cuda:0 / mps
+a = model.generate(text="Galata Kulesi neden beton yığınına döndü?", instruct="male, middle-aged, low pitch", num_step=16)
+sf.write("out.wav", a[0], 24000)      # 24 kHz, a[0] numpy dizisi
+```
+Türkçe için denenen ses tanımları (faster-whisper ile anlaşılırlık, librosa ile f0 ölçüldü):
+| rol | `instruct` | ölçülen f0 | not |
+|---|---|---|---|
+| anlatıcı | `male, middle-aged, low pitch` | ~149 Hz | Türkçe anlaşılır |
+| Teyfik | `male, teenager` | ~161 Hz | anlaşılır; "high pitch" çok tiz çıktı (357 Hz, anlaşılmaz) |
+| (denenen) | `male, young adult` | ~128 Hz | anlaşılır |
+Sabit ses için `torch.manual_seed(n)` kullan. Voice design Türkçe'de kararsız olabilir; kısa cümlelerle üretip Whisper ile doğrula, tutmazsa yeniden dene. Daha kararlı mod: sahip olduğun veya izinli kısa bir referans sesle klonlama (`ref_audio`, 3-10 sn).
+
+Deneme betiği: `ov_test/test.py`.
 
 ## 7. Bilinen sorunlar
-- **edge-tts** `speech.platform.bing.com` hostuna ihtiyaç duyar. Sandbox'ta DNS çözülmediği için çalışmadı. Kendi makinende çalışır.
+- **edge-tts** `speech.platform.bing.com` hostuna ihtiyaç duyar. Sandbox'ta DNS çözülmediği için çalışmadı; OmniVoice bu ortamda çalıştığı için gerekmedi.
 - **Hugging Face xet hatası** (`CAS Client Error`): `export HF_HUB_DISABLE_XET=1`.
 - **skia-python** Linux'ta `libEGL.so.1` ister: `apt install libegl1 libgl1`.
 - **Chromium yolu**: betik Playwright'ın kendi tarayıcısını kullanır. Elle kurulu bir Chrome kullanacaksan `CHROME_PATH=/yol/chrome` ver.
