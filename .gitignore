@@ -8,3 +8,8 @@ build/__pycache__/
 build/*.png
 build/list.txt
 build/log*.txt
+pisa/node_modules/
+pisa/out/
+pisa/stills/
+pisa/audio/
+pisa/*.mp4

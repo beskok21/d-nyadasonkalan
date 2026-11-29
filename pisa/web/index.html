@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Pisa Kulesi</title>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<style>
+@font-face { font-family: Pop; src: url(Poppins-Bold.ttf); font-weight: 700; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#000; }
+canvas#gl { position:fixed; left:0; top:0; width:1080px; height:1920px; display:block; }
+#ov { position:fixed; inset:0; pointer-events:none; font-family:Pop, sans-serif; color:#fff; }
+.chip { position:absolute; left:50%; top:205px; transform:translateX(-50%) scale(var(--s,1)); min-width:330px; max-width:900px; padding:22px 40px;
+  border-radius:28px; background:rgba(18,20,30,.78); border:6px solid var(--c,#ffd23f); color:var(--c,#ffd23f);
+  font-size:58px; line-height:1.12; text-align:center; letter-spacing:.01em; white-space:nowrap; opacity:var(--o,0); }
+#year { position:absolute; left:50%; top:345px; transform:translateX(-50%) scale(var(--s,1)); font-size:168px; line-height:1; color:#fff;
+  -webkit-text-stroke:10px #1a1410; paint-order:stroke fill; opacity:var(--o,0); font-variant-numeric:tabular-nums; }
+#badge { position:absolute; right:66px; top:120px; padding:12px 22px; border-radius:16px; background:#ff4b4b; color:#fff; font-size:34px; opacity:var(--o,0); }
+#sub { position:absolute; left:40px; width:860px; top:1272px; text-align:center; font-size:84px; line-height:1.05; white-space:nowrap; text-transform:none; }
+#sub span { -webkit-text-stroke:16px #14100c; paint-order:stroke fill; display:inline-block; margin:0 12px; transform:scale(var(--s,1)); }
+#sig { position:absolute; left:0; right:0; top:1462px; text-align:center; font-size:30px; color:rgba(255,255,255,.55); -webkit-text-stroke:4px rgba(0,0,0,.25); paint-order:stroke fill; }
+#flash { position:absolute; inset:0; background:#fff; opacity:var(--o,0); }
+#card { position:absolute; inset:0; background:#1b2340; display:none; text-align:center; }
+#card .q { position:absolute; left:60px; right:60px; top:420px; font-size:104px; line-height:1.12; }
+#card .q b { color:#ff4b4b; }
+#card .btns { position:absolute; left:0; right:0; top:820px; display:flex; justify-content:center; gap:48px; }
+#card .btn { width:380px; padding:46px 0; border-radius:48px; font-size:92px; color:#1b2340; }
+#card .follow { position:absolute; left:0; right:0; top:1180px; font-size:62px; }
+#card .follow small { display:block; font-size:44px; color:#ffd23f; margin-top:14px; }
+#card .user { position:absolute; left:0; right:0; top:1340px; font-size:72px; color:#8fd3ff; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="ov">
+  <div class="chip" id="chip"></div>
+  <div id="year">1173</div>
+  <div id="badge">ZAMAN HIZLANDIRILDI</div>
+  <div id="sub"></div>
+  <div id="sig">@kodlumasal1</div>
+  <div id="flash"></div>
+  <div id="card">
+    <div class="q">Sence kule neden <b>hâlâ ayakta?</b></div>
+    <div class="btns"><div class="btn" id="b1" style="background:#8fd3ff">KİL</div><div class="btn" id="b2" style="background:#ffd23f">SABIR</div></div>
+    <div class="follow">Takip et<small>yeni bilgi videoları için</small></div>
+    <div class="user">@kodlumasal1</div>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
