@@ -1,0 +1,2 @@
+out/part0.mp4 frame 0 (1s)
+out/part0.mp4 frame 60 (41s)

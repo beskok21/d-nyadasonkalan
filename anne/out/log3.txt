@@ -1,0 +1,3 @@
+out/part3.mp4 frame 1521 (2s)
+out/part3.mp4 frame 1581 (35s)
+out/part3.mp4 frame 1641 (69s)

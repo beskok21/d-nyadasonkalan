@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Anne 100x</title>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<style>
+@font-face { font-family: Pop; src: url(Poppins-Bold.ttf); font-weight: 700; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#000; }
+canvas#gl { position:fixed; left:0; top:0; width:1080px; height:1920px; display:block; }
+#ov { position:fixed; inset:0; pointer-events:none; font-family:Pop, sans-serif; color:#fff; }
+#dbw { position:absolute; left:48px; top:96px; line-height:1; }
+#dbw small { display:block; font-size:34px; letter-spacing:.04em; color:#fff; -webkit-text-stroke:6px #14100c; paint-order:stroke fill; }
+#db { font-size:132px; color:#ffd23f; -webkit-text-stroke:12px #14100c; paint-order:stroke fill; display:inline-block; transform:scale(var(--s,1)); transform-origin:left center; font-variant-numeric:tabular-nums; }
+#dbu { font-size:44px; color:#fff; -webkit-text-stroke:8px #14100c; paint-order:stroke fill; margin-left:10px; }
+#hear { position:absolute; right:48px; top:96px; text-align:right; line-height:1.05; }
+#hear small { display:block; font-size:30px; color:#fff; -webkit-text-stroke:6px #14100c; paint-order:stroke fill; }
+#ans { font-size:84px; color:#ff4b4b; -webkit-text-stroke:11px #14100c; paint-order:stroke fill; display:inline-block; transform:scale(var(--s,1)); transform-origin:right center; }
+.chip { position:absolute; left:50%; top:330px; transform:translateX(-50%) scale(var(--s,1)); min-width:330px; max-width:940px; padding:20px 38px;
+  border-radius:28px; background:rgba(18,20,30,.80); border:6px solid var(--c,#ffd23f); color:var(--c,#ffd23f);
+  font-size:56px; line-height:1.12; text-align:center; letter-spacing:.01em; white-space:nowrap; opacity:var(--o,0); }
+#sub { position:absolute; left:40px; width:860px; top:1272px; text-align:center; font-size:92px; line-height:1.05; white-space:nowrap; }
+#sub span { -webkit-text-stroke:16px #14100c; paint-order:stroke fill; display:inline-block; margin:0 12px; transform:scale(var(--s,1)); }
+#sig { position:absolute; left:0; right:0; top:1462px; text-align:center; font-size:30px; color:rgba(255,255,255,.55); -webkit-text-stroke:4px rgba(0,0,0,.25); paint-order:stroke fill; }
+#flash { position:absolute; inset:0; background:#fff; opacity:var(--o,0); }
+#card { position:absolute; inset:0; background:#2a1f2e; display:none; text-align:center; }
+#card .q { position:absolute; left:60px; right:60px; top:400px; font-size:96px; line-height:1.14; }
+#card .q b { color:#ffd23f; }
+#card .btns { position:absolute; left:0; right:0; top:820px; display:flex; justify-content:center; gap:28px; }
+#card .btn { width:470px; padding:56px 0; border-radius:48px; font-size:58px; white-space:nowrap; color:#2a1f2e; }
+#card .follow { position:absolute; left:0; right:0; top:1180px; font-size:62px; }
+#card .follow small { display:block; font-size:44px; color:#ffd23f; margin-top:14px; }
+#card .user { position:absolute; left:0; right:0; top:1340px; font-size:72px; color:#8fd3ff; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="ov">
+  <div id="dbw"><small>SES (dB)</small><span id="db">40</span></div>
+  <div id="hear"><small>ANNE DUYDU MU?</small><span id="ans">HAYIR</span></div>
+  <div class="chip" id="chip"></div>
+  <div id="sub"></div>
+  <div id="sig">@kodlumasal1</div>
+  <div id="flash"></div>
+  <div id="card">
+    <div class="q">Sence Anne bunu<br><b>duydu mu?</b></div>
+    <div class="btns"><div class="btn" id="b1" style="background:#ffd23f">DUYDU</div><div class="btn" id="b2" style="background:#8fd3ff">DUYMADI</div></div>
+    <div class="follow">Takip et<small>Devamı?</small></div>
+    <div class="user">@kodlumasal1</div>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
