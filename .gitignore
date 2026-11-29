@@ -24,3 +24,7 @@ galata/*.mp4
 galata/*.log
 galata/vt_*.wav
 galata/test10/
+ruzgar/out/
+ruzgar/stills/
+ruzgar/audio/
+ruzgar/*.mp4
