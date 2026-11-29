@@ -1,9 +1,10 @@
+import os
 # Nasil Icat Edildi - Bolum 1: Buzdolabi. 2D flat vector renderer (skia) -> raw frames.
 import skia, math, json, random, sys, subprocess
 import numpy as np
 
 W, H, FPS, DUR = 1080, 1920, 30, 60.0
-FONT = '/tmp/claude-0/-home-user-d-nyadasonkalan/e65af274-ccc1-5f4f-8d3f-38dc9ef5398e/scratchpad/fonts/Anton-Regular.ttf'
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts','Anton-Regular.ttf')
 TF = skia.Typeface.MakeFromFile(FONT)
 TFS = skia.Typeface.MakeFromFile(FONT.replace('Anton-Regular','Poppins-Bold'))
 

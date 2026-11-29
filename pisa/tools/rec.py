@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Frame-range recorder for pages that expose window.__renderAt(t) (pure function of t).
 Same idea as frame-capture/record.py (exact virtual time, one screenshot per frame), but it takes
@@ -13,7 +14,7 @@ ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-fram
                        '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', str(a.fps), '-an', a.out], stdin=subprocess.PIPE)
 errs = []
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/opt/pw-browsers/chromium', args=['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
+    b = p.chromium.launch(executable_path=os.environ.get('CHROME_PATH') or None, args=['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=1)
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     pg.goto(a.url); pg.wait_for_function('window.__ready === true', timeout=240000)

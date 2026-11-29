@@ -1,5 +1,6 @@
+import os
 import json, subprocess, wave, numpy as np
-V='/tmp/claude-0/-home-user-d-nyadasonkalan/e65af274-ccc1-5f4f-8d3f-38dc9ef5398e/scratchpad/voices/tr_TR-dfki-medium.onnx'
+V=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','voices','tr_TR-dfki-medium.onnx')
 # Single Turkish Piper voice. Characters separated by tape-style pitch (asetrate) with length_scale
 # pre-compensated so speaking speed stays natural: T +1.5 st, M -2.5 st.
 VOX={'T':dict(st=1.5,noise=0.75),'M':dict(st=-2.5,noise=0.5)}
