@@ -10,7 +10,12 @@ const W = 1080, H = 1920, END_CARD = 58.5;
 const D2R = Math.PI / 180;
 
 // ---------------------------------------------------------------- timing data
-const LINES = await (await fetch('/timeline_lines.json')).json();
+const LINES = await (await fetch('/pisa/timeline_lines.json')).json();
+const OLD_SLOTS = await (await fetch('/pisa/old_slots.json')).json();
+const WARP = LINES.map((l, i) => [l.start, OLD_SLOTS[i]]);
+WARP.push([LINES[LINES.length - 1].end, 58.244]);
+// new speech time -> time in which the visual timeline was designed (anchors: line starts); slope 1 outside
+const warp = (t) => { if (t <= WARP[0][0]) return t - WARP[0][0] + WARP[0][1]; for (let i = 1; i < WARP.length; i++) { if (t <= WARP[i][0]) { const [a0, v0] = WARP[i - 1], [a1, v1] = WARP[i]; return v0 + (v1 - v0) * (t - a0) / Math.max(a1 - a0, 1e-6); } } const l = WARP[WARP.length - 1]; return l[1] + (t - l[0]); };
 const wordsOf = (sp) => LINES.filter((l) => l.sp === sp).flatMap((l) => l.words);
 const WT = wordsOf('T'), WM = wordsOf('M');
 const lineT = (i) => LINES[i];
@@ -97,7 +102,7 @@ export function startFilm(renderer, params) {
   const lerp3 = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 
   // ------------------------------------------------------------ state per frame
-  function stepChars(t) {
+  function stepChars(t, tr = t) {
     // ---- walking paths
     const TX0 = -0.95, MX = 0.95;
     // Teyfik: stands, takes a step toward the boxes at 6.0, returns at 11.4
@@ -115,8 +120,8 @@ export function startFilm(renderer, params) {
     const mFace = leave > 0 ? 1.45 : (enter < 1 ? -1.2 : track([[4.2, -0.7], [6.0, -0.4], [9.0, -0.3], [12.0, -0.5], [54.0, -0.5]], t));
     const phT = tdist * 4.6, phM = mdist * 4.6;
     // ---- Teyfik
-    const tTalk = talkAt(WT, t);
-    const tb = bump(WT, t);
+    const tTalk = talkAt(WT, tr);
+    const tb = bump(WT, tr);
     const sp = (l) => LINES[l];
     let armL = [0.05 + 0.1 * tb, 0.12, 0.25], armR = [0.05, 0.12, 0.25];
     const look = [0, 0];
@@ -147,7 +152,7 @@ export function startFilm(renderer, params) {
       armL, armR, look, lean, hop, squash, nod: nod + 0.05 * tb, sway: 0.012 * Math.sin(t * 1.3) });
 
     // ---- Muhendis
-    const mTalk = talkAt(WM, t), mb = bump(WM, t);
+    const mTalk = talkAt(WM, tr), mb = bump(WM, tr);
     let mArmL = [0.05 + 0.08 * mb, 0.12, 0.3], mArmR = [0.25, 0.1, 0.5];
     const mLook = [track([[0, 0], [4.2, 0.0], [4.8, -0.5], [54, -0.5]], t), 0];
     const lvlUp = Math.max(during(t, 3.9, 5.9), during(t, 8.8, 11.6), during(t, 12.2, 13.3));
@@ -275,7 +280,7 @@ export function startFilm(renderer, params) {
     });
   }
   chunks.forEach((c, k) => { c.start = c[0].s; const nx = chunks[k + 1]; c.end = Math.min(nx ? nx[0].s : 99, c[c.length - 1].e + 0.35); });
-  function overlay(t, yr) {
+  function overlay(t, yr, tr = t) {
     let ch = CHIPS.find((c) => t >= c[0] && t < c[1]);
     if (ch) { const a = clamp((t - ch[0]) / 0.18), b = clamp((ch[1] - t) / 0.18); chip.textContent = ch[2]; chip.style.setProperty('--c', ch[3]); chip.style.setProperty('--o', Math.min(a, b)); chip.style.setProperty('--s', 0.88 + 0.12 * outBack(a)); }
     else chip.style.setProperty('--o', 0);
@@ -284,26 +289,26 @@ export function startFilm(renderer, params) {
     if (ya) { const tick = (t > 27.2 && t < 30.7) || (t > 38.7 && t < 41.0); yearEl.textContent = yr; yearEl.style.color = tick ? '#ffd23f' : '#ffffff'; yearEl.style.setProperty('--s', 1 + (tick ? 0.04 * Math.sin(t * 20) : 0)); }
     const bd = BADGES.some(([a, b]) => t >= a && t < b); badge.style.setProperty('--o', bd ? 1 : 0);
     const fl = FLASHES.reduce((m, f) => Math.max(m, 1 - Math.abs(t - f) / 0.1), 0); flash.style.setProperty('--o', Math.max(0, fl));
-    const c = chunks.find((q) => t >= q.start - 0.02 && t < q.end);
+    const c = chunks.find((q) => tr >= q.start - 0.02 && tr < q.end);
     if (c) {
-      sub.innerHTML = c.map((w) => { const n = norm(w.w); const col = RED_W.has(n) ? RED : YEL_W.has(n) ? YEL : '#fff'; const act = t >= w.s; return `<span style="color:${col};opacity:${act ? 1 : 0.38};--s:${act ? 1 : 0.92}">${w.w.replace(/[.,]$/, '').toLocaleUpperCase('tr')}</span>`; }).join(' ');
+      sub.innerHTML = c.map((w) => { const n = norm(w.w); const col = RED_W.has(n) ? RED : YEL_W.has(n) ? YEL : '#fff'; const act = tr >= w.s; return `<span style="color:${col};opacity:${act ? 1 : 0.38};--s:${act ? 1 : 0.92}">${w.w.replace(/[.,]$/, '').toLocaleUpperCase('tr')}</span>`; }).join(' ');
     } else sub.innerHTML = '';
     sub.style.fontSize = '84px'; if (sub.scrollWidth > 880) sub.style.fontSize = Math.floor(84 * 880 / sub.scrollWidth) + 'px';
-    sig.style.opacity = t < END_CARD ? 1 : 0;
+    sig.style.opacity = tr < END_CARD ? 1 : 0;
   }
 
   // ---------------------------------------------------------------- frame
   const tmpT = new THREE.Vector3(), tmpF = new THREE.Vector3();
-  function renderAt(t) {
-    t = Math.max(0, Math.min(t, 59.999));
-    if (t >= END_CARD) {
+  function renderAt(tReal) {
+    tReal = Math.max(0, Math.min(tReal, 59.999)); const t = tReal < END_CARD ? Math.min(warp(tReal), 58.4) : tReal;
+    if (tReal >= END_CARD) {
       card.style.display = 'block'; canvas.style.visibility = 'hidden'; $('chip').style.setProperty('--o', 0); yearEl.style.setProperty('--o', 0); badge.style.setProperty('--o', 0); sub.innerHTML = ''; sig.style.opacity = 0; flash.style.setProperty('--o', 0);
-      const a = clamp((t - END_CARD) / 0.3); $('b1').style.transform = `scale(${0.9 + 0.1 * outBack(a)})`; $('b2').style.transform = `scale(${0.9 + 0.1 * outBack(clamp((t - END_CARD - 0.12) / 0.3))})`;
+      const a = clamp((tReal - END_CARD) / 0.3); $('b1').style.transform = `scale(${0.9 + 0.1 * outBack(a)})`; $('b2').style.transform = `scale(${0.9 + 0.1 * outBack(clamp((tReal - END_CARD - 0.12) / 0.3))})`;
       return;
     }
     card.style.display = 'none'; canvas.style.visibility = 'visible';
     U.uTime.value = t;
-    stepChars(t); stepBoxes(t); const { yr } = stepMaquette(t);
+    stepChars(t, tReal); stepBoxes(t); const { yr } = stepMaquette(t);
     const { P, T, F } = camAt(t);
     // subtle handheld drift
     camera.position.set(P[0] + 0.02 * Math.sin(t * 0.7), P[1] + 0.015 * Math.sin(t * 0.9 + 1), P[2]);
@@ -316,7 +321,7 @@ export function startFilm(renderer, params) {
     const focus = t < 4.4 ? tmpF.set(0, 0.6, 0) : tmpF.set(T[0], Math.min(T[1], 3), T[2] + 0.5);
     env.update(camera, focus);
     renderer.render(scene, camera);
-    overlay(t, yr);
+    overlay(t, yr, tReal);
   }
   window.__renderAt = renderAt; window.__recordFrame = renderAt;
   const still = params.get('still');

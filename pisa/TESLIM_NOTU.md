@@ -1,10 +1,12 @@
 # Pisa Kulesi neden hâlâ düşmedi? — teslim notu
 
-**Dosya:** `pisa/pisa-kulesi-neden-dusmedi.mp4` (1080x1920, 30 fps, H.264, 60,0 sn, ses -14,4 LUFS, tepe -1,5 dBFS)
+**Dosya:** `pisa/pisa-kulesi-neden-dusmedi.mp4` (1080x1920, 30 fps, H.264, 60,0 sn, ses -13,7 LUFS, tepe -1,5 dBFS)
 
 ## 1) Yapılamayan, atlanan veya değişen (önce bunlar)
 - **Araç seti bulundu** (`open-3d-skills`: starter, kit.js, env.js, frame-capture). Motor yeniden yazılmadı. Tek fark: `record.py` tek süreç olduğu için, aynı mantıkla (kare başına tam sanal zaman, kare başına bir ekran görüntüsü) **kare aralıklı** bir kaydedici yazdım: `tools/rec.py`. 4 süreç paralel çalıştı. Sayfa `window.__renderAt(t)` / `__recordFrame(t)` sunar; her kare t'nin saf fonksiyonudur.
-- **omnivoice çalışmadı.** Yerel GPU uygulaması, model indirilemiyor. Bunun yerine tek Türkçe ücretsiz ses (Piper `tr_TR-dfki-medium`) kullanıldı; TEYFİK +1,5 yarım ton, MÜHENDİS -2,5 yarım ton perde kaydırıldı (hız korunarak). Ses biraz **robotik**. Ayarlar `karakter/teyfik_ses.json` ve `tts.py`.
+- **Ses ElevenLabs'e geçti (v2).** MÜHENDİS = "Ömür" (`X6EHbOBe9sjpG7kyfrOA`), TEYFİK = benim tasarladığım ayrı ses (`LiHlUdRrlGlymeprhwTE`, meraklı/hafif ürkek, genç erkek), model `eleven_v4`. Her satır ayrı üretildi, konuşmacı başına tek doğrusal kazanç uygulandı. Ayarlar `karakter/teyfik_ses.json`.
+- **Diyalog baştan yazıldı: konudan konuya atlama yok.** Her satır öncekinin cevabı/devamı: devrilmeli mi → kutu deneyi → "neden devrilmedi?" → altında ne var → yumuşak kil → durup beklediler → kil güçlendi → halka neden kapandı → kurşun → yetti mi → yetmedi, 41 delik → dikleşti → "bekleyerek kurtulmuş". Kısaltıldı (ilk sürüm 66 sn sürüyordu, 60 sn sınırı için sadeleştirdim). `lines_el.json`.
+- **Görüntü-ses senkronu:** Sahne olayları (kutular, kapak, yıl sayacı, kurşun, delikler) eski satır zamanlarına göre tasarlanmıştı; yeni konuşma süreleriyle eşlemek için zaman bükme (`WARP`) kullandım. Altyazı ve ağız gerçek zamanda. Efektler (`audio.py`) aynı eşlemeyle kaydırıldı.
 - **GTAO ve bloom kullanılmadı.** Yazılım (SwiftShader) render'ı için çok yavaş; doğrudan MSAA + yumuşak gölge ile çekildi. Bu yüzden gölgeler düz toon, ortam kararması yok.
 - **site-check çalıştırılmadı** (WebKit yok). Yerine: kare sayfaları, `freezedetect` (3 sn'den uzun donma yok), `blackdetect` (siyah kare yok), `silencedetect` (1,5 sn üstü sessizlik yok), `ebur128`.
 - **Gerçek kule 56 m, maket 0,019 ölçekli.** Kule kesiti ayrı bir "kesit maketi" olarak sahnede duruyor; karakterler (1,23 m) maketin yanında. Aksi hâlde karakterler 56 m kulenin yanında nokta kalırdı. Kule, katman oranları (10 m silt / 40 m kil) gerçek oranda.
@@ -30,7 +32,7 @@ Arama ile desteklenenler: ~14.500 ton ve 19,6 m temel çapı; silt ~10 m, altın
 - [Practical Engineering](https://practical.engineering/blog/2023/12/19/how-engineers-straightened-the-leaning-tower-of-pisa)
 
 ## 4) Sabah dinlemen gerekenler ("duyamadım")
-- Ses tonu, vurgu ve iki sesin ayırt edilebilirliği (aynı model, sadece perde farkı).
+- Ses tonu ve vurgu: iki ses artık farklı ElevenLabs sesleri; ama Türkçe sayı telaffuzları ("bin yüz yetmiş üç", "on dört bin beş yüz") ve satır geçişlerindeki doğal akış dinlenerek doğrulanmadı. Satır 12 ("Peki halka…") kelime zamanı eşit bölmeyle tahmin edildi (altyazı hafif kayabilir).
 - Ağız hareketinin sesle uyumu: ağız kelime zamanlarına (faster-whisper) bağlı; dudak uyumunu izleyemedim.
 - Müzik (mandolin/akordeon havası, kodla üretildi) ve efektlerin (kutular, taş katları, delme, kurşun) hissi ve seviyesi. Ölçülen: konuşma -14,4 LUFS ana karışım; müzik konuşmanın altında, kompresörle bastırılıyor.
 - Altyazı: Poppins Bold, %66-72 yükseklik; ekranda 1-3 kelime.
