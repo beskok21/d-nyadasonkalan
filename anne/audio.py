@@ -64,7 +64,7 @@ add(sfx,pluck(440,0.8)*0.5,S(20)+0.1,0.35)
 add(sfx,np.sin(2*np.pi*660*t_(1.2))*np.exp(-t_(1.2)*3)*0.3,S(21)+0.2,0.25)
 add(sfx,thud(52,0.6,1.0),END,0.7)
 for j,m in enumerate([69,72,76,81]): add(sfx,pluck(2**((m-69)/12)*440,0.9),END+0.12+j*0.14,0.3)
-music/=max(1e-9,np.abs(music).max()); sfx/=max(1.0,np.abs(sfx).max()); hum/=max(1e-9,np.abs(hum).max())
+music=bp(music,30,3500); music/=max(1e-9,np.abs(music).max()); sfx/=max(1.0,np.abs(sfx).max()); hum/=max(1e-9,np.abs(hum).max())
 def wr(p,x):
     x=np.clip(x,-1,1); w=wave.open(p,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
 wr('audio/music.wav',music*0.9); wr('audio/sfx.wav',(sfx+hum*0.12)*0.9); print('ok')

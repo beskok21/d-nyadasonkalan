@@ -1,6 +1,6 @@
 # Her "ANNE" öncekinden 100 kat yüksek olsaydı? — teslim notu
 
-**Dosya:** `anne/anne-100x-bagirma.mp4` (1080x1920, 30 fps, H.264, 67,6 sn, ses ≈ -14,4 LUFS, tepe ≈ -1,3 dBFS)
+**Dosya:** `anne/anne-100x-bagirma.mp4` (1080x1920, 30 fps, H.264, 67,6 sn, ses -14,5 LUFS, tepe -2,5 dBFS; donma, siyah kare, 1,5 sn üstü sessizlik yok)
 
 ## 1) Yapılamayan, atlanan veya değişen (önce bunlar)
 - **Prompt'ta olup videoda OLMAYANLAR:** "Anne bardağı süpürge ile içine çeker" sahnesi (22-25 sn) yok; senaryo repliklerinde karşılığı yoktu, konu atlamasın diye çıkardım. Merdivenle pencereye tırmanma yok (komşu erkek yola koşuyor). Polis "Bayım…" repliği sesli var, helikopter görünür; polis mankeni yok (sadece helikopter).
