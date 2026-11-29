@@ -1,6 +1,6 @@
 # Her hapşırık öncekinden 100 kat güçlü olsaydı? — teslim notu
 
-**Dosya:** `hapsirik/hapsirik-100x-gezegen.mp4` (1080x1920, 30 fps, H.264, 75,3 sn, ses ≈ -14,2 LUFS, tepe ≈ -1,8 dBFS)
+**Dosya:** `hapsirik/hapsirik-100x-gezegen.mp4` (1080x1920, 30 fps, H.264, 75,3 sn, ses -14,2 LUFS, tepe -1,7 dBFS; donma ve siyah kare yok; 1,5 sn üstü sessizlik yalnızca bilerek bırakılan uzay sessizliği: 58-64 ve 68-70 sn)
 
 ## 1) Yapılamayan, atlanan veya değişen (önce bunlar)
 - **Bloom, derinlik bulanıklığı ve film greni YOK.** Bu ortamda yazılım (SwiftShader) render'ı var; efekt zinciri kare başına dakikalar sürerdi. Güzellik şunlardan geliyor: gün batımı ışığı, 3 renkli toon gölge, pencereden ışık huzmeleri, toz parçacıkları, mum alevi + titreyen ışık, dalgalı/fresnel'li shader'lı deniz (köpük, yansıma), hacimli bulut kümeleri, rüzgârda sallanan ağaçlar, çim dokusu, martılar. Fotogerçekçi değil, istenen stil bu.
