@@ -30,6 +30,8 @@ canvas#gl { position:fixed; left:0; top:0; width:1080px; height:1920px; display:
 #card .btn { width:480px; padding:56px 0; border-radius:48px; font-size:44px; white-space:nowrap; color:#16303a; }
 #card .follow { position:absolute; left:0; right:0; top:1180px; font-size:62px; }
 #card .follow small { display:block; font-size:44px; color:#ffd23f; margin-top:14px; }
+#csub { position:absolute; left:40px; width:860px; top:1272px; text-align:center; font-size:84px; line-height:1.05; white-space:nowrap; }
+#csub span { -webkit-text-stroke:16px #0c1a20; paint-order:stroke fill; display:inline-block; margin:0 12px; }
 #card .user { position:absolute; left:0; right:0; top:1340px; font-size:72px; color:#8fd3ff; }
 </style>
 </head>
@@ -47,7 +49,8 @@ canvas#gl { position:fixed; left:0; top:0; width:1080px; height:1920px; display:
     <div class="q">Sence başka ne<br><b>eklenmeli?</b></div>
     <div class="btns"><div class="btn" id="b1" style="background:#2ee6d6">SIFIRDAN İNŞA ET</div><div class="btn" id="b2" style="background:#ffd23f">BÖLÜM 2?</div></div>
     <div class="follow">Takip et<small>Yeni bölümler için</small></div>
-    <div class="user">@kodlumasal1</div>
+    <div class="user" id="cuser">@kodlumasal1</div>
+    <div id="csub"></div>
   </div>
 </div>
 <script type="module" src="./main.js"></script>

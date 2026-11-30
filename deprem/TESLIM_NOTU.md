@@ -1,6 +1,6 @@
 # Depreme dayanıklı bina (taban izolatörü) — SIFIRDAN İNŞA ET, bölüm 1 — teslim notu
 
-**Dosya:** `deprem/depreme-dayanikli-bina-izolator.mp4` (1080x1920, 30 fps, H.264, 60,0 sn)
+**Dosya:** `deprem/depreme-dayanikli-bina-izolator.mp4` (1080x1920, 30 fps, H.264, 60,0 sn, ses -14,1 LUFS, tepe -1,4 dBFS; donma ve siyah kare yok; son 2 sn konuşma bitmiş, bitiş kartı sessiz)
 
 ## 1) Yapılamayan, atlanan veya değişen (önce bunlar)
 - **Ses omnivoice değil, ElevenLabs.** Brief omnivoice diyordu; bu oturumda bundan sonraki videolar için ElevenLabs istenmişti, o yüzden onu kullandım (`eleven_v4`). ANLATICI = "Ömür" (`X6EHbOBe9sjpG7kyfrOA`: sakin, derin, orta yaş; brief'teki "30-40 yaş, hafif alaycı" tonu hesaptaki Türkçe seslerde birebir yok). TEYFİK = tasarlanmış ses (`LiHlUdRrlGlymeprhwTE`). 16 satır, hepsi tek take, hız/EQ yok.

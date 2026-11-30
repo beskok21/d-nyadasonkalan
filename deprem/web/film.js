@@ -282,8 +282,8 @@ export function startFilm(renderer, params) {
     const t = Math.max(0, Math.min(tr, 59.999));
     if (t >= END_CARD) {
       card.style.display = 'block'; canvas.style.visibility = 'hidden'; chipEl.style.setProperty('--o', 0); flash.style.setProperty('--o', 0); sig.style.opacity = 0; badge.style.setProperty('--o', 0); $('hud').style.display = 'none'; stepEl.style.display = 'none';
-      const c = chunks.find((q) => t >= q.start - 0.02 && t < q.end); if (c) { subEl.innerHTML = ''; }
-      const a = clamp((t - END_CARD) / 0.3); $('b1').style.transform = `scale(${0.9 + 0.1 * outBack(a)})`; $('b2').style.transform = `scale(${0.9 + 0.1 * outBack(clamp((t - END_CARD - 0.12) / 0.3))})`;
+      const pul = 1 + 0.025 * Math.sin((t - END_CARD) * 5); $('cuser').style.transform = `scale(${pul})`; $('card').querySelector('.follow').style.transform = `translateY(${6 * Math.sin((t - END_CARD) * 3)}px)`;
+      const a = clamp((t - END_CARD) / 0.3); $('b1').style.transform = `scale(${(0.9 + 0.1 * outBack(a)) * (1 + 0.02 * Math.sin((t - END_CARD) * 4))})`; $('b2').style.transform = `scale(${(0.9 + 0.1 * outBack(clamp((t - END_CARD - 0.12) / 0.3))) * (1 + 0.02 * Math.sin((t - END_CARD) * 4 + 1.5))})`;
       return;
     }
     card.style.display = 'none'; canvas.style.visibility = 'visible'; $('hud').style.display = ''; stepEl.style.display = '';
