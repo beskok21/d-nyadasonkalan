@@ -2,6 +2,14 @@
 
 **Dosya:** `galata/galata-kulesi-beton.mp4` (1080x1920, 30 fps, H.264, 60,0 sn, ses -14,2 LUFS, tepe -1,5 dBFS)
 
+## v2 (ElevenLabs, düzgün cümle akışı)
+- **Ses ElevenLabs'e geçti** (`eleven_v4`): ANLATICI = "Ömür" (`X6EHbOBe9sjpG7kyfrOA`), TEYFİK = tasarlanmış ses (`LiHlUdRrlGlymeprhwTE`). OmniVoice'in "yığın/ahşap/tesisat" okuma sorunları kalktı. Her satır tek take; hız/EQ yok.
+- **Metin baştan yazıldı, konu atlaması yok:** her Teyfik satırı bir önceki anlatıcı cümlesine cevap ("Hay aksi! Şimdi ne yapacaklar?" → "Peki bu sefer dayanır mı?" → "Yine mi? Hep aynı çözüm mü?" → "Kafe ve ofis mi? Kule nefes alamıyor!" → "Bin ton mu? Vay be!" → "Tamam, bu mantıklı." → "Bence ikisi de olsun. Ama kafe kalsın!"). İlk sürümde ("Ben kafede oturuyordum") bitiş sorusuyla alakasızdı. Metin 60 sn'ye sığsın diye iki turda kısaltıldı; `lines_el.json`.
+- **Altyazı metni değişti, bu yüzden video yeniden render edildi** (görsel olaylar aynı satır zamanlarına bağlı kaldı). Yakınlaştırma boşluğu 2,5 sn'den ~1,0 sn'ye indi; bu yüzden bazı geçişler biraz daha hızlı. Bakana göre ifadeleri aynen korundu; "kafe ve ofis" kısmı yine kurgu/karikatür, doğrulanmadı (v1 notu geçerli).
+- Ölçüm: 60,0 sn, -14,2 LUFS, tepe -1,5 dBFS, donma/siyah/uzun sessizlik yok. Whisper'la satır zamanları 15/15 çıkarıldı (3 satır eşit-bölme: altyazı zamanı yaklaşık).
+- Eski OmniVoice sürümü yedekte: `audio/omnivoice_old/`.
+- **Duyamadım, dinle:** iki sesin ayırt edilebilirliği (anlatıcı derin, Teyfik canlı), rakam okunuşları ("bin sekiz yüz otuz bir", "iki bin yirmi"), ağız-ses uyumu, müzik/efekt seviyesi.
+
 ## 1) Yapılamayan, atlanan veya değişen (önce bunlar)
 - **Ses kalitesini duyamadım.** Ton, vurgu, iki sesin ayırt edilebilirliği ve müzik uyumu "sabah dinle". Ölçülenler: LUFS, tepe, süre, sessizlik, kelime zamanı.
 - **OmniVoice kuruldu ve kullanıldı** (pip `omnivoice` + `k2-fsa/OmniVoice`, CPU). Referans ses yok, "voice design" modu: anlatıcı `male, middle-aged, very low pitch`, Teyfik `male, high pitch` (ölçülen perde yaklaşık 120 Hz ve 250-280 Hz; Teyfik tiz ve çizgi film gibi). Ayarlar `galata/voice_settings.json`. Voice design Türkçe'de kararsız: her satır Whisper ile doğrulandı, tutmayanlar farklı seed/adım sayısıyla yeniden üretildi (`tts.py`, `tts_fix.py`, `tts_report.json`).
