@@ -1,0 +1,7 @@
+{
+ "motor": "ElevenLabs eleven_v4 (creative_generate_speech, tek take, generations_count=1)",
+ "teyfik": {"voice_id": "LiHlUdRrlGlymeprhwTE", "name": "Teyfik - Curious, Slightly Startled Turkish Man"},
+ "hasan_usta": {"voice_id": "X6EHbOBe9sjpG7kyfrOA", "name": "Omur - Warm, Calm & Deep Narrator (Usta icin)"},
+ "isleme": "kirpma + tek dogrusal kazanc (zaman uzatma, EQ, gurultu yok); faster-whisper small ile kelime zamanlari",
+ "flow": "https://elevenlabs.io/app/flows/oUO0Seu9j9MTfCZK22rE"
+}
