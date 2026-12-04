@@ -1,0 +1,10 @@
+{
+ "motor": "ElevenLabs eleven_v4 (creative_generate_speech, tek take, generations_count=1)",
+ "teyfik": {
+  "voice_id": "LiHlUdRrlGlymeprhwTE",
+  "name": "Teyfik - Curious, Slightly Startled Turkish Man"
+ },
+ "isleme": "kırpma + tek doğrusal kazanç + ffmpeg atempo=1.15 (her satıra; EQ, gürültü yok); faster-whisper small ile kelime zamanları",
+ "flow": "https://elevenlabs.io/app/flows/A1cpBnjxXJTmHPXdLPAO",
+ "not": "Ses ayarı API tarafında yok (model eleven_v4, hız parametresi yok). Hız için atempo 1.15 uygulandı: 2,46 kelime/sn."
+}

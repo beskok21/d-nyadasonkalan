@@ -1,0 +1,3 @@
+bağlantı testi: 2264 kare, 0 ihlal (33961 kontrol)
+eklem limiti kırpma sayaçları (bilgi): {"clampShoulder":0,"clampElbow":48,"clampKnee":48,"clampWrist":0,"clampNeck":0,"reach":0.8139257837247335}
+

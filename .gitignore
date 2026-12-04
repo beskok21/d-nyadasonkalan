@@ -35,3 +35,8 @@ mikrodalga/out/
 mikrodalga/stills/
 mikrodalga/audio/
 mikrodalga/*.mp4
+pagoda/out/
+pagoda/stills/
+pagoda/audio/
+pagoda/*.mp4
+pagoda/*.log
