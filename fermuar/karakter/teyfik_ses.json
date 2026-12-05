@@ -1,0 +1,8 @@
+{
+ "motor": "Yerel OmniVoice (k2-fsa/OmniVoice, CPU). ElevenLabs ücretsiz kotası bittiği için bu videoda hiçbir satır ElevenLabs'ten üretilmedi.",
+ "teyfik": { "yontem": "ses klonu", "referans": "audio/el/ref_teyfik.wav (önceki videodaki Teyfik satırı; kaynak ses ElevenLabs LiHlUdRrlGlymeprhwTE 'Teyfik - Curious, Slightly Startled Turkish Man')", "ref_text": "Ben kendi merdivenimi yaptım: basamakları banda yapıştırdım, başlıyoruz!" },
+ "sukran": { "yontem": "OmniVoice ses tasarımı + o çıktıdan klon", "instruct": "female, middle-aged, moderate pitch", "referans": "audio/el/ref_sukran.wav + ref_sukran.txt", "not": "Sakin, nazik ama kararlı ton istendi; tasarım komutunda bunu zorlayacak ayrı bir ifade yok, tonu duyamadım, sabah dinle." },
+ "uretim": "satır başına 3 tohum (3, 11, 29), whisper small benzerlik oranı en yüksek olan seçilir; speed=1.2; num_step=24. Satır 1 ve 6 iki parçaya bölünerek üretildi (uzun cümlenin ikinci yarısı düşüyordu).",
+ "isleme": "kırpma + ffmpeg atempo + konuşmacı başına RMS eşitleme; faster-whisper small ile kelime zamanları (timeline_lines.json)",
+ "bilinen_sorun": "Whisper 'Önce fermuar' sözünü tutarlı biçimde yanlış duydu (İsofer Muar); satır 1 bu yüzden 'Fermuar nasıl kapanıyor, önce onu öğren.' olarak yeniden yazıldı (VARSAYIM: anlam aynı)."
+}
