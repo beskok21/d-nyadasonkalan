@@ -1,0 +1,10 @@
+{
+ "motor": "ElevenLabs eleven_v4 (creative_generate_speech, tek take); kota bitince 4 satır yerel OmniVoice klonu",
+ "teyfik": { "voice_id": "LiHlUdRrlGlymeprhwTE", "name": "Teyfik - Curious, Slightly Startled Turkish Man" },
+ "bekir": { "voice_id": "SY5qCVBxHoskX3NQ9Avo", "not": "AVM güvenlikçisi, ciddi, yorgun, hafif alaycı" },
+ "flow": "https://elevenlabs.io/app/flows/OTDwMqcNMI4Hw7RTgqqb",
+ "elevenlabs_satirlari": [0, 1, 2, 3, 4, 5, 7],
+ "yerel_klon_satirlari": [6, 8, 9, 10],
+ "isleme": "kırpma + ffmpeg atempo=1.35 + konuşmacı başına RMS eşitleme; faster-whisper small ile kelime zamanları (timeline_lines.json). Satır 3'ün kelime zamanları eşit bölündü (whisper uyuşmadı).",
+ "not": "Ücretsiz kota (10000 karakter) 11 satırı paralel üretince bitti; 6, 8, 9, 10 numaralı satırlar ElevenLabs çıktıları referans alınarak OmniVoice ile klonlandı. Aynı karakterin iki farklı motordan sesi duyulabilir; sabah dinle."
+}

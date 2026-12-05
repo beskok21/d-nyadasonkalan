@@ -40,3 +40,7 @@ pagoda/stills/
 pagoda/audio/
 pagoda/*.mp4
 pagoda/*.log
+merdiven/out/
+merdiven/stills/
+merdiven/audio/
+merdiven/*.log
