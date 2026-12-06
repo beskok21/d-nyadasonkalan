@@ -10,7 +10,7 @@
 7. Altyazı kenar payı dar: en uzun grup ("FERMUAR AÇILIYORSA SORUN") ekran genişliğinin ~%94'ünü kaplıyor (kenarda ~30 px boşluk). Shorts arayüzünde kesilmez diye düşünüyorum (VARSAYIM), telefondan bak.
 8. Makro dişler tek renk değil: sol sıra krem, sağ sıra açık mavi-gri (iki sırayı ayırt etmek için). Paletin dışına küçük bir sapma.
 9. Final kartı 4.7 sn (31.3–36.0). Son repliğin (ÇIT) ardından ~1.6 sn sessiz tepki var, sonra kart. İstersen kartı kısaltıp videoyu 36 sn'de tutmak için bir sahne eklenebilir.
-10. `kontrol/kapak.png` yalnız makro fermuar + "NASIL KİLİTLENİYOR?" yazısı (Teyfik yok); asıl kapak için YOUTUBE_PAKET.md içindeki prompt kullanılmalı.
+10. `kontrol/kapak.png`: şaşkın Teyfik + dev makro fermuar + "NASIL KİLİTLENİYOR?" (3D sahneden alındı, çizim kalitesi videoyla aynı). Prompt YOUTUBE_PAKET.md içinde.
 11. Remotion kullanılmadı (üç.js + Playwright kare kaydı).
 
 ## Varsayımlar

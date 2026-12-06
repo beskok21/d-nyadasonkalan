@@ -38,7 +38,7 @@ const SHOTS = [
 ];
 const shotOf = (t) => SHOTS.find((s) => t >= s.a && t < s.b) ?? SHOTS[SHOTS.length - 1];
 const WIPES = SHOTS.slice(1).map((s) => s.a);
-const COVER_SHOT = { a: 0, b: 99, pos: [[0, [40, 0.4, 4.6]], [9, [40, 0.4, 4.6]]], tgt: [[0, [40, 0.5, 0]], [9, [40, 0.5, 0]]], macro: true };
+const COVER_SHOT = { a: 0, b: 99, pos: [[0, [40, 0.9, 4.0]], [9, [40, 0.9, 4.0]]], tgt: [[0, [40, 0.85, 0]], [9, [40, 0.85, 0]]], macro: true };
 
 export function startFilm(renderer, params) {
   const scene = new THREE.Scene();
@@ -228,7 +228,7 @@ export function startFilm(renderer, params) {
     if (inE) { const a = ease(WS(4, 7) - 0.3, WS(4, 7) + 0.9, t), b = ease(WS(4, 10) - 0.2, WS(4, 10) + 0.25, t); explode = a * (1 - b); zs.sy = 12; }
     if (inG) { zs.sy = sliderY(t); }
     if (inH1) { const sqz = ease(WS(7, 6) - 0.05, WS(7, 8) + 0.1, t), up = ease(WS(7, 8) + 0.3, WS(7, 9) - 0.05, t); zs.sy = lerp(0.5, 1.6, up); zs.loose = 1 - sqz; sq = 1 - 0.08 * sqz; pliersM.userData.set(sqz); }
-    if (COVER) { zs.sy = 0.2; }
+    if (COVER) { zs.sy = 1.0; }
     zip.update({ ...zs, sliderScale: sq });
     { const p = zip.p; const L = zip.teeth[iL], R = zip.teeth[iR];
       if (explode > 0) { L.g.position.x += -0.9 * p * explode; L.g.position.z += 0.5 * p * explode; R.g.position.x += 0.9 * p * explode; R.g.position.z -= 0.0; }
@@ -237,7 +237,7 @@ export function startFilm(renderer, params) {
     // oklar: G'de kollara (içe) ve kamada (dışa)
     arrows.forEach(({ a, s }, i) => { a.visible = inG && t < WS(6, 11); if (a.visible) { const k = 0.5 + 0.5 * Math.sin(t * 6 + i); a.position.set(MAC[0] + s * (1.4 - 0.5 * k), zs.sy + 1.1, 0.55); a.rotation.z = s > 0 ? PI : 0; } });
     // ---- mont
-    const ms = montState(t); mont.visible = ms.vis; if (ms.vis) { mont.position.set(...ms.p); mont.rotation.set(0, ms.ry, ms.rz); mz.update({ sy: ms.zip.sy, zone: ms.zip.zone ?? Infinity, loose: ms.zip.loose ?? 0, gap: ms.zip.gap ?? 0.42, opacity: 1 }); mz.slider.visible = !ms.zip.broken; }
+    const ms = montState(t); if (COVER) ms.vis = false; mont.visible = ms.vis; if (ms.vis) { mont.position.set(...ms.p); mont.rotation.set(0, ms.ry, ms.rz); mz.update({ sy: ms.zip.sy, zone: ms.zip.zone ?? Infinity, loose: ms.zip.loose ?? 0, gap: ms.zip.gap ?? 0.42, opacity: 1 }); mz.slider.visible = !ms.zip.broken; }
     // ---- düz dişli bez: masada (C, D), D'de dağılır
     const showDiy = t >= S(2) - 0.05 && t < S(5) - 0.05; diy.visible = showDiy;
     if (showDiy) {
@@ -255,7 +255,8 @@ export function startFilm(renderer, params) {
     // kaçak diş (F): masada durur, "kaçıyor" kelimesinde zıplayıp uzaklaşır
     { const on = t >= S(5) - 0.05 && t < S(6) - 0.05; runaway.visible = on; if (on) { const k = clamp((t - WS(5, 5)) / 0.7); const hop = 0.4 * Math.sin(PI * clamp(k * 1.4)) * (k < 0.72 ? 1 : 0); runaway.position.set(-1.6 + 1.2 * smooth(k), tableY + 0.01 + hop, 0.25 - 0.2 * k); runaway.rotation.set(0, 0.5 * k * 6, 0); } }
     // ---- karakterler
-    const to = teyfikAt(t); tey.group.visible = to.vis; tey.setPose({ ...to.pose, pos: to.pos, rotY: to.rotY, t });
+    const to = teyfikAt(t); if (COVER) { to.vis = true; to.pos = [39.62, 0, 1.3]; to.rotY = 0.0; to.pose = { t: 1.0, talk: 0.8, blink: 0, expr: EXPR.horror, lean: -0.05, look: [0, 0], armL: IK(0.2, 0.9, 0.2, [1, -0.3, -0.3]), armR: IK(-0.2, 0.9, 0.2, [-1, -0.3, -0.3]), handL: 'open', handR: 'open' }; }
+    tey.group.visible = to.vis; tey.setPose({ ...to.pose, pos: to.pos, rotY: to.rotY, t });
     const so = sukPose(t); suk.group.visible = so.vis; suk.setPose({ ...so.pose, pos: so.pos, rotY: so.rotY, t: t + 0.7 });
     sweat.forEach((d, i) => { const k = (t * 1.3 + i / 3) % 1; d.visible = to.sweat > 0.01 && to.vis; d.position.set((i - 1) * 0.1 + 0.1, 0.38 - 0.3 * k, 0.12); d.scale.setScalar(to.sweat * (1 - k * 0.5)); });
     csT.position.set(to.pos[0], 0.012, to.pos[2]); csT.visible = to.vis; csS.position.set(so.pos[0], 0.012, so.pos[2]); csS.visible = so.vis;
@@ -273,7 +274,7 @@ export function startFilm(renderer, params) {
     let lab = null; if (COVER) lab = [0, 9, 'NASIL KİLİTLENİYOR?', '#ffd23f', 1, 1];
     if (!COVER) for (const [a, b, txt, col] of LABELS) if (t >= a && t < b) lab = [a, b, txt, col, t - a, b - t];
     if (lab) { const pop = outBack(clamp(lab[4] / 0.22), 1.7), fade = clamp(lab[5] / 0.15); chip.textContent = lab[2]; chip.style.setProperty('--c', lab[3]); chip.style.setProperty('--s', (0.6 + 0.4 * pop).toFixed(3)); chip.style.setProperty('--o', Math.min(1, clamp(lab[4] / 0.1) * fade).toFixed(3)); } else chip.style.setProperty('--o', 0);
-    if (COVER) { sub.innerHTML = ''; chip.style.fontSize = '104px'; chip.style.top = '300px'; } else setSub(t);
+    if (COVER) { sub.innerHTML = ''; chip.style.fontSize = '80px'; chip.style.top = '260px'; } else setSub(t);
     { let wp = -1; for (const w of WIPES) { const k = (t - (w - 0.13)) / 0.26; if (k >= 0 && k <= 1) wp = k; } if (wp < 0 || COVER) wipe.style.opacity = 0; else { wipe.style.opacity = 1; wipe.style.transform = `translateX(${(-1080 + 2160 * wp).toFixed(1)}px)`; } }
     if (inCard) {
       card.style.display = 'block'; const lt = tReal - END_CARD, a = clamp(lt / 0.18); const tl = TOTAL - 1 / 30 - tReal; card.style.opacity = tl < LOOP_FADE ? (clamp(tl / LOOP_FADE)).toFixed(3) : 1;
