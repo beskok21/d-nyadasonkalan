@@ -1,0 +1,8 @@
+{
+ "motor": "Yerel OmniVoice (k2-fsa/OmniVoice, CPU). ElevenLabs ücretsiz kotası bittiği için bu videoda hiçbir satır ElevenLabs'ten üretilmedi.",
+ "teyfik": { "yontem": "ses klonu", "referans": "audio/el/ref_teyfik.wav (önceki videodaki Teyfik satırı; kaynak ses ElevenLabs LiHlUdRrlGlymeprhwTE 'Teyfik - Curious, Slightly Startled Turkish Man')", "ref_text": "Ben kendi merdivenimi yaptım: basamakları banda yapıştırdım, başlıyoruz!" },
+ "ayten": { "yontem": "OmniVoice ses tasarımı + o çıktıdan klon", "instruct": "female, middle-aged, low pitch", "referans": "audio/el/ref_ayten.wav + ref_ayten.txt", "not": "İstenen ton: ciddi, kısa ve net, hafif alaycı. Tasarım komutunda alaycılığı zorlayan ayrı ifade yok, tonu duyamadım, sabah dinle." },
+ "uretim": "satır başına 3 tohum (3, 11, 29), whisper small benzerlik oranı en yüksek olan seçilir; speed=1.2; num_step=24. Çok cümleli her satır cümle cümle üretilip 0,06 sn sessizlikle birleştirildi (uzun cümlenin ikinci yarısı düşüyordu).",
+ "isleme": "kırpma + ffmpeg atempo=1.3 + konuşmacı başına RMS eşitleme; faster-whisper small ile kelime zamanları (timeline_lines.json). Satır 0'da 'Halat koptu!' ile 'Ama neden düşmüyoruz?' arasına 0,45 sn KÜT boşluğu eklendi.",
+ "bilinen_sorun": "Whisper 'tek halat' gibi bazı sözleri 'tek hala' diye duydu (skor yine ~1.0). Satır 10'un kelime zamanları whisper ile eşleşmedi, eşit bölündü; o satırda altyazı biraz oynayabilir."
+}

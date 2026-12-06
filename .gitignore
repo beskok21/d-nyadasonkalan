@@ -48,3 +48,8 @@ fermuar/out/
 fermuar/stills/
 fermuar/audio/
 fermuar/*.log
+asansor/out/
+asansor/stills/
+asansor/audio/
+asansor/*.log
+asansor/__pycache__/
