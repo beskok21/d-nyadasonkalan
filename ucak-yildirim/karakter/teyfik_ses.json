@@ -1,0 +1,17 @@
+{
+ "motor": "Yerel OmniVoice (k2-fsa/OmniVoice, CPU). ElevenLabs hesabında yalnızca 30 karakter kaldığı için (9970/10000) bu videoda hiçbir satır ElevenLabs ile üretilmedi.",
+ "teyfik": {
+  "yontem": "ses klonu",
+  "referans": "audio/el/ref_teyfik.wav (önceki videodaki Teyfik satırı; kaynak ses ElevenLabs LiHlUdRrlGlymeprhwTE 'Teyfik - Curious, Slightly Startled Turkish Man')",
+  "ref_text": "Ben kendi merdivenimi yaptım: basamakları banda yapıştırdım, başlıyoruz!"
+ },
+ "uretim": "satır başına 3 tohum (3, 11, 29), whisper small benzerlik oranı en yüksek olan seçilir; speed=1.2; num_step=24. Çok cümleli her satır cümle cümle üretilip 0,06 sn sessizlikle birleştirildi (uzun cümlenin ikinci yarısı düşüyordu).",
+ "isleme": "kırpma + ffmpeg atempo=1.15 + konuşmacı başına RMS eşitleme; faster-whisper small ile kelime zamanları (timeline_lines.json).",
+ "bilinen_sorun": "Satır 8 (\"Ama yakıt tankı?...\") whisper ile eşleşmedi, kelime zamanları eşit bölündü; o satırda altyazı biraz oynayabilir.",
+ "kaptan_selim": {
+  "yontem": "OmniVoice ses tasarımı + o çıktıdan klon",
+  "instruct": "male, middle-aged, low pitch",
+  "referans": "audio/el/ref_kaptan.wav + ref_kaptan.txt",
+  "not": "Sakin ve esprili ton istendi; tasarım komutu yalnızca erkek, orta yaş, kalın ses; tonu duyamadım, sabah dinle."
+ }
+}

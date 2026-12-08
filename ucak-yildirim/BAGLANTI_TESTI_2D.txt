@@ -1,0 +1,2 @@
+2D bağlantı testi: 223 kare, 0 ihlal (6048 kontrol)
+

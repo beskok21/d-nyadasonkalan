@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#cfd8e8">
+<svg id=s width=2400 height=800 viewBox="0 0 2400 800"></svg>
+<script type=module>
+import {Char,EXPR,connCheck} from '../karakter/chars2d.js';
+const s=document.getElementById('s'); const out=[];
+const defs=[['teyfik',[
+ {expr:EXPR.normal},{expr:EXPR.happy,armL:[40,20],armR:[40,20]},{expr:EXPR.surprised,armL:[120,30],armR:[120,30],handL:'open',handR:'open'},{expr:EXPR.horror,armL:[70,100],armR:[70,100],handL:'open',handR:'open'},
+ {expr:EXPR.curious,armR:[80,10],handR:'point'},{expr:EXPR.happy,armR:[90,70],handR:'thumb'},{expr:EXPR.normal,armL:[40,130],armR:[30,120],handL:'fist',handR:'fist',hipL:[10,10],hipR:[-12,30]}]],
+ ['kaptan',[{expr:EXPR.calm},{expr:EXPR.happy,armR:[70,10],handR:'open'}]],['kedi',[{expr:EXPR.happy}]],['esek',[{expr:EXPR.happy}]],['kopek',[{expr:EXPR.happy}]]];
+let x=130; 
+for(const [k,ps] of defs) for(const p of ps){ const g=document.createElementNS('http://www.w3.org/2000/svg','g'); s.appendChild(g); const c=new Char(k,g); c.setPose({x,y:700,scale:k=='teyfik'||k=='kaptan'?1:1.6,t:1,...p}); const r=connCheck(c); out.push(k+':'+r.checks+'/'+r.viol+(r.msgs.length?' '+r.msgs[0]:'')); x+=k=='teyfik'?210:(k=='kaptan'?230:160);}
+document.title=out.join(' | '); window.__ok=true;
+</script>

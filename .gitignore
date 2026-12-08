@@ -53,3 +53,7 @@ asansor/stills/
 asansor/audio/
 asansor/*.log
 asansor/__pycache__/
+ucak-yildirim/out/
+ucak-yildirim/stills/
+ucak-yildirim/audio/
+ucak-yildirim/*.log
