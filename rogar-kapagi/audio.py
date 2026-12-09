@@ -97,7 +97,8 @@ for b in range(int(END / BEAT) + 2):
 idx = np.arange(N) / SR
 # ---- efektler
 sfx = np.zeros(N); amb = np.zeros(N)
-def gum(): return thud(52, 0.7, 1.0) + clank(0.5) * 0.55 + bp(noise(0.5), 60, 500) * np.exp(-t_(0.5) * 9) * 0.6
+def gum():
+    o = np.zeros(int(0.7 * SR)); a = thud(52, 0.7, 1.0); o[:len(a)] += a; b = clank(0.5) * 0.55; o[:len(b)] += b; c = bp(noise(0.5), 60, 500) * np.exp(-t_(0.5) * 9) * 0.6; o[:len(c)] += c; return o
 def rolling(d=1.9): tt = t_(d); return bp(noise(d), 80, 700) * (0.55 + 0.45 * np.sin(2 * np.pi * 5.5 * tt) ** 2) * np.minimum(1, tt / 0.1) * np.minimum(1, (d - tt) / 0.3) * 0.7
 for name, t in EV['ev']:
     if name == 'gum': add(sfx, gum(), t, 1.0); add(sfx, whoosh(0.3, 1500, 300), t - 0.3, 0.3)

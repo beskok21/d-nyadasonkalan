@@ -1,0 +1,6 @@
+{
+ "motor": "Yerel OmniVoice (k2-fsa/OmniVoice, CPU). ElevenLabs kotası bitik (9970/10000), bu videoda ElevenLabs ile satır üretilmedi.",
+ "teyfik": {"yontem": "ses klonu", "referans": "audio/el/ref_teyfik.wav", "ref_text": "Ben kendi merdivenimi yaptım: basamakları banda yapıştırdım, başlıyoruz!"},
+ "riza_usta": {"yontem": "ses tasarımı + o çıktıdan klon", "instruct": "male, elderly, low pitch", "referans": "audio/el/ref_kaptan.wav (dosya adı eski videodan kaldı; içerik bu videonun Rıza sesi)"},
+ "uretim": "satır başına 3 tohum (3, 11, 29), whisper small benzerliği en yüksek olan; speed 1,2; cümle cümle üretim; ffmpeg atempo 1,15; konuşmacı başına RMS eşitleme."
+}

@@ -4,7 +4,7 @@ import os, sys, json, numpy as np, soundfile as sf, librosa
 os.environ.setdefault('HF_HUB_DISABLE_XET','1'); os.environ.setdefault('HF_HOME','/home/user/d-nyadasonkalan/models/hf')
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SR=48000; GAP=0.12; START=0.08
-PB={1:0.2,8:0.2,10:0.2,12:0.3}   # eylem anları için satır öncesi ek sessizlik (kopma, düşme, geri sarma, sıçrama)
+PB={1:0.15,5:0.1,12:0.2}
 PAUSE_IN={}                      # satır içi: KÜT anı (halat koptu | ama neden düşmüyoruz)
 AT=float(sys.argv[1]) if len(sys.argv)>1 else 1.25; DROP=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 and sys.argv[2] else []
 ALL=json.load(open('lines.json',encoding='utf8')); idx=[i for i in range(len(ALL)) if i not in DROP]
