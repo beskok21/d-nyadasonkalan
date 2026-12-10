@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Antikythera Mekanizması</title>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<style>
+@font-face { font-family: Pop; src: url(Poppins-Bold.ttf); font-weight: 700; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#000; }
+canvas#gl { position:fixed; left:0; top:0; width:1080px; height:1920px; display:block; }
+#ov { position:fixed; inset:0; pointer-events:none; font-family:Pop, sans-serif; color:#fff; }
+.chip { position:absolute; left:50%; top:210px; transform:translateX(-50%) scale(var(--s,1)); min-width:420px; max-width:1000px; padding:20px 44px;
+  border-radius:30px; background:rgba(6,32,48,.88); border:6px solid #ffc83d; color:#ffc83d; font-size:62px; line-height:1.12; text-align:center; white-space:nowrap; opacity:var(--o,0); }
+.chip small { display:block; margin-top:8px; font-size:34px; color:#cdf6ff; }
+.lab { position:absolute; padding:14px 34px; border-radius:26px; background:rgba(6,32,48,.9); border:5px solid #8fefff; color:#8fefff; font-size:56px; white-space:nowrap; text-align:center; min-width:340px; opacity:var(--o,0); transform:scale(var(--s,1)); }
+#sub { position:absolute; left:0; width:1080px; top:1262px; display:flex; justify-content:center; align-items:baseline; gap:22px; font-size:92px; line-height:1.05; white-space:nowrap; }
+#sub span { -webkit-text-stroke:16px #04141d; paint-order:stroke fill; display:inline-block; transform:scale(var(--s,1)); }
+#lines { position:absolute; left:0; top:0; }
+#bar { position:absolute; left:160px; top:380px; width:760px; opacity:var(--o,0); }
+#bar .tr { height:60px; border-radius:30px; background:rgba(6,32,48,.9); border:6px solid #8fefff; overflow:hidden; position:relative; }
+#bar .fl { height:100%; width:0; background:#ffc83d; }
+#bar .mk { position:absolute; left:50%; top:-18px; width:8px; height:96px; background:#fff; margin-left:-4px; }
+#bar .t { position:absolute; left:0; right:0; top:84px; text-align:center; font-size:44px; color:#ffc83d; -webkit-text-stroke:9px #04141d; paint-order:stroke fill; }
+#bar .y { position:absolute; left:50%; top:-74px; transform:translateX(-50%); font-size:44px; color:#fff; -webkit-text-stroke:9px #04141d; paint-order:stroke fill; }
+#dis { position:absolute; inset:0; background:radial-gradient(ellipse at center,#8fefff 0%,#2fb8c8 45%,#0a3a52 100%); opacity:var(--o,0); }
+#midlab { position:absolute; left:0; width:1080px; top:640px; text-align:center; font-size:84px; color:#ffc83d; -webkit-text-stroke:14px #04141d; paint-order:stroke fill; opacity:var(--o,0); transform:scale(var(--s,1)); }
+#card { position:absolute; inset:0; background:#06304a; display:none; text-align:center; overflow:hidden; }
+#card .q { position:absolute; left:40px; right:40px; top:250px; font-size:88px; line-height:1.14; }
+#card .q b { color:#ffc83d; }
+#card .btns { position:absolute; left:0; right:0; top:760px; display:flex; flex-direction:column; align-items:center; gap:36px; }
+#card .btn { width:900px; padding:44px 0; border-radius:50px; font-size:58px; white-space:nowrap; color:#06304a; }
+#card .follow { position:absolute; left:0; right:0; top:1160px; font-size:62px; }
+#card .follow small { display:block; font-size:42px; color:#8fefff; margin-top:14px; }
+#card .user { position:absolute; left:0; right:0; top:1350px; font-size:80px; color:#ffc83d; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="ov">
+  <svg id="lines" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+  <div class="chip" id="chip"></div>
+  <div id="sub"></div>
+  <div id="bar"><div class="y">YARI</div><div class="tr"><div class="fl" id="fl"></div></div><div class="mk"></div><div class="t" id="bt"></div></div>
+  <div id="midlab">YÜZYILLAR</div>
+  <div id="dis"></div>
+  <div id="card">
+    <svg id="cardsvg" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+    <div class="q">Sence cihazı<br><b>kim yaptı?</b></div>
+    <div class="btns"><div class="btn" style="background:#ffc83d">BİR BİLGİN Mİ?</div><div class="btn" style="background:#3fb8a5">BİR USTA MI?</div></div>
+    <div class="follow">Takip et<small>Tarihin gizemleri</small></div>
+    <div class="user">@kodlumasal1</div>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
