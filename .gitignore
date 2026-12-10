@@ -65,3 +65,8 @@ ucak-yildirim/*.log
 ucak-yildirim/audio/
 ucak-yildirim/out/
 ucak-yildirim/stills/
+olumsuz-denizanasi/audio/
+olumsuz-denizanasi/out/
+olumsuz-denizanasi/stills/
+olumsuz-denizanasi/kontrol/
+olumsuz-denizanasi/tts.log

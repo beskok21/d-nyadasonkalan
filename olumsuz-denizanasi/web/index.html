@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Ölümsüz Denizanası</title>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<style>
+@font-face { font-family: Pop; src: url(Poppins-Bold.ttf); font-weight: 700; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#000; }
+canvas#gl { position:fixed; left:0; top:0; width:1080px; height:1920px; display:block; }
+#ov { position:fixed; inset:0; pointer-events:none; font-family:Pop, sans-serif; color:#fff; }
+#vig { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 46%, rgba(4,14,30,0) 52%, rgba(3,10,24,.62) 100%); }
+.chip { position:absolute; left:50%; top:210px; transform:translateX(-50%) scale(var(--s,1)); min-width:420px; max-width:1000px; padding:20px 44px;
+  border-radius:30px; background:rgba(5,22,44,.88); border:6px solid #ffc83d; color:#ffc83d; font-size:62px; line-height:1.12; text-align:center; white-space:nowrap; opacity:var(--o,0); }
+.chip small { display:block; margin-top:8px; font-size:34px; color:#cdf6ff; }
+.lab { position:absolute; padding:14px 34px; border-radius:26px; background:rgba(5,22,44,.9); border:5px solid #8fefff; color:#8fefff; font-size:56px; white-space:nowrap; text-align:center; min-width:340px; opacity:var(--o,0); transform:translateX(-50%) scale(var(--s,1)); }
+.lab.g { border-color:#ffc83d; color:#ffc83d; }
+#zoom { position:absolute; left:50%; top:372px; transform:translateX(-50%); min-width:420px; padding:10px 34px; border-radius:40px; background:rgba(5,22,44,.88); border:5px solid #8fefff; color:#8fefff; font-size:46px; text-align:center; white-space:nowrap; opacity:var(--o,0); }
+#zoom b { color:#ffc83d; }
+#fast { position:absolute; left:50%; top:372px; transform:translateX(-50%); min-width:640px; padding:10px 34px; border-radius:40px; background:#ffc83d; color:#06203a; font-size:44px; text-align:center; white-space:nowrap; opacity:var(--o,0); }
+#clock { position:absolute; left:0; top:470px; width:1080px; height:360px; opacity:var(--o,0); }
+#sub { position:absolute; left:0; width:1080px; top:1262px; display:flex; justify-content:center; align-items:baseline; gap:22px; font-size:92px; line-height:1.05; white-space:nowrap; }
+#sub span { -webkit-text-stroke:16px #03101f; paint-order:stroke fill; display:inline-block; transform:scale(var(--s,1)); }
+#lines { position:absolute; left:0; top:0; }
+#dis { position:absolute; inset:0; background:radial-gradient(ellipse at center,#cffcff 0%,#4fe0d0 40%,#0a3a52 100%); opacity:var(--o,0); }
+#q { position:absolute; left:0; width:1080px; top:440px; text-align:center; font-size:300px; line-height:1; color:#ffc83d; -webkit-text-stroke:24px #03101f; paint-order:stroke fill; opacity:var(--o,0); transform:scale(var(--s,1)); text-shadow:0 0 60px rgba(255,200,61,.8); }
+#card { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 40%, #0c4a68 0%, #06203a 60%, #03101f 100%); display:none; text-align:center; overflow:hidden; }
+#card .q { position:absolute; left:40px; right:40px; top:230px; font-size:84px; line-height:1.14; }
+#card .q b { color:#ffc83d; }
+#card .mf { position:absolute; left:50px; right:50px; top:640px; display:flex; gap:30px; justify-content:center; font-size:38px; line-height:1.2; }
+#card .mf div { flex:1; padding:22px 14px; border-radius:30px; background:rgba(5,22,44,.8); border:5px solid #8fefff; color:#cdf6ff; }
+#card .mf div.t { border-color:#ffc83d; color:#ffc83d; }
+#card .mf small { display:block; font-size:30px; color:#fff; margin-top:6px; }
+#card .btns { position:absolute; left:0; right:0; top:900px; display:flex; flex-direction:column; align-items:center; gap:36px; }
+#card .btn { width:900px; padding:44px 0; border-radius:50px; font-size:58px; white-space:nowrap; color:#06203a; }
+#card .follow { position:absolute; left:0; right:0; top:1320px; font-size:62px; }
+#card .follow small { display:block; font-size:42px; color:#8fefff; margin-top:14px; }
+#card .user { position:absolute; left:0; right:0; top:1500px; font-size:80px; color:#ffc83d; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="ov">
+  <div id="vig"></div>
+  <svg id="lines" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+  <div class="chip" id="chip"></div>
+  <div id="zoom">BÜYÜTME <b id="zv">×40</b></div>
+  <div id="fast">ZAMAN HIZLANDIRILDI</div>
+  <svg id="clock" viewBox="0 0 1080 360"></svg>
+  <div id="sub"></div>
+  <div id="q">?</div>
+  <div id="dis"></div>
+  <div id="card">
+    <div class="q">Sence bu sır<br><b>insanlara da yarar mı?</b></div>
+    <svg id="cj" viewBox="0 0 200 200" width="190" height="190" style="position:absolute;left:445px;top:440px"><defs><linearGradient id="gj" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4fe0d0"/><stop offset="1" stop-color="#9a6bff"/></linearGradient></defs><g id="cjg" style="transform-origin:100px 100px"><path d="M30 100 A70 62 0 0 1 170 100 Q100 116 30 100Z" fill="url(#gj)" stroke="#8fefff" stroke-width="5"/><path d="M48 112 q-8 34 4 62 M74 114 q-6 30 4 56 M100 116 q-6 34 2 62 M126 114 q6 30 -4 56 M152 112 q8 34 -4 62" stroke="#4fe0d0" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="86" rx="9" ry="20" fill="#ffc83d"/></g></svg>
+    <div class="mf"><div>EFSANE<small>Hiç ölmez</small></div><div class="t">GERÇEK<small>Yenilebilir, hastalanabilir</small></div></div>
+    <div class="btns"><div class="btn" style="background:#ffc83d">EVET, YARAR</div><div class="btn" style="background:#4fe0d0">HAYIR, YARAMAZ</div></div>
+    <div class="follow">Takip et<small>Doğanın garip sırları</small></div>
+    <div class="user">@kodlumasal1</div>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
